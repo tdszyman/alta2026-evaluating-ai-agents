@@ -298,7 +298,7 @@
 .reveal .platforms-slide .pf-band {
   width: 1100px;
   box-sizing: border-box;
-  margin: 6px auto 0;
+  margin: 30px auto 0;
   padding: 7px 14px 8px;
   border-radius: var(--pf-radius);
 }
@@ -386,7 +386,7 @@
   position: relative;
   width: 1100px;
   height: 420px;
-  margin: 12px auto -28px;
+  margin: 32px auto -28px;
   transform: scale(0.93);
   transform-origin: top center;
   font-size: 17px;
