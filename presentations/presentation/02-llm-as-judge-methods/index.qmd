@@ -483,8 +483,7 @@ format:
 - Blind spots: seven judges, one per metric, caught 267 of 281 human-marked errors; one judge asked to find them all caught 151 to 154 ([Jia et al. 2025](../../bibliography/jia-2025-agent-gpa/)).
 - Inconsistency: a judge that prints one integer tied on 26.7% of comparisons at one pass and 5.5% at 16 passes ([Kwok et al. 2026](../../bibliography/kwok-2026-llm-as-verifier/)). With two answers swapped, 25 of 35 close comparisons flipped, against 1 of 39 clear ones ([Wang et al. 2024](../../bibliography/wang-2024-not-fair/)).
 - Drift: the same G-Eval recipe correlated 0.514 with people on GPT-4 and 0.401 on GPT-3.5 ([Liu et al. 2023](../../bibliography/liu-2023-geval/)). Winston re-runs a canary set whenever the judge model changes ([Winston 2026](../../bibliography/winston-2026-production-judges/)).
-- Manipulation: a universal phrase of up to four words lifted SummEval overall-quality scores from 3.73 to 4.74 and transferred to other judges, including GPT-3.5 ([Raina et al. 2024](../../bibliography/raina-2024-robust-judge/)). Part 1's multi-turn attack shows the same risk inside a trace.
-:::
+- Manipulation: a universal phrase of up to four words lifted SummEval overall-quality scores from 3.73 to 4.74 and transferred to other judges, including GPT-3.5 ([Raina et al. 2024](../../bibliography/raina-2024-robust-judge/)).:::
 
 ---
 

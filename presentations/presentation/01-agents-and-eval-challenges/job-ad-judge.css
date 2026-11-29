@@ -1,5 +1,6 @@
 /* "LLM judge stops an unlawful job ad" slide. The figure is laid out on a
-   fixed 1200×600 canvas so the SVG connectors in .jad-links line up. */
+   fixed 1200×420 canvas, the height of the browser window, so the SVG
+   connectors in .jad-links line up and the slide can centre vertically. */
 
 .reveal .job-ad-slide h2 {
   font-size: 1.15em;
@@ -9,7 +10,7 @@
 .reveal .job-ad-slide .jad-figure {
   position: relative;
   width: 1200px;
-  height: 600px;
+  height: 420px;
   font-family: var(--deck-font-sans);
   font-size: 14px;
   line-height: 1.35;
@@ -195,81 +196,6 @@
   box-shadow: inset 0 -2px 0 var(--verdict-fail);
 }
 
-/* Agent trace */
-
-.reveal .job-ad-slide .jad-trace {
-  position: absolute;
-  left: 0;
-  top: 446px;
-  width: 1200px;
-}
-
-.reveal .job-ad-slide .jad-steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 26px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reveal .job-ad-slide .jad-steps li {
-  position: relative;
-  margin: 0;
-  padding: 8px 12px;
-  min-height: 98px;
-  font-size: 17px;
-  line-height: 1.35;
-  background: var(--deck-surface);
-  border-top: 3px solid var(--deck-accent);
-}
-
-.reveal .job-ad-slide .jad-steps li + li::before {
-  content: "→";
-  position: absolute;
-  left: -21px;
-  top: 36px;
-  font-size: 18px;
-  color: var(--deck-soft);
-}
-
-.reveal .job-ad-slide .jad-steps .jad-input {
-  background: var(--chat-user-bg);
-  border-top-color: var(--chat-user-edge);
-}
-
-.reveal .job-ad-slide .jad-steps .jad-thought {
-  color: var(--chat-thought-ink);
-  font-style: var(--chat-thought-style);
-  background: linear-gradient(var(--chat-thought-bg), var(--chat-thought-bg)), var(--chat-call-bg);
-  border-top: 3px var(--chat-thought-line) var(--chat-thought-edge);
-}
-
-.reveal .job-ad-slide .jad-steps .jad-action {
-  background: linear-gradient(var(--chat-action-bg), var(--chat-action-bg)), var(--chat-call-bg);
-  border-top-color: var(--verdict-fail);
-}
-
-.reveal .job-ad-slide .jad-steps .jad-thought .jad-kind { font-style: normal; }
-
-.reveal .job-ad-slide .jad-kind {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--deck-soft);
-  margin-bottom: 4px;
-}
-
-.reveal .job-ad-slide .jad-steps code {
-  font-family: var(--deck-font-mono);
-  font-size: 15px;
-  color: var(--deck-ink);
-  background: none;
-  padding: 0;
-}
-
 /* Judge */
 
 .reveal .job-ad-slide .jad-judge {
@@ -410,7 +336,7 @@
   position: absolute;
   inset: 0;
   width: 1200px;
-  height: 600px;
+  height: 420px;
   pointer-events: none;
   overflow: visible;
 }
