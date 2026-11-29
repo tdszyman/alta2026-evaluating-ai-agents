@@ -2,7 +2,7 @@ import { TARGETS, createRun, targetsFor, callJudge, evaluateRun, cleanKey, norma
 import { DRAFT_KEY, readJSON, writeJSON, loadSettings, saveSettings, restoreJudge, saveRun, loadRun, listRuns } from "./advanced/storage.mjs";
 import { CONNECTION_KEY, readConnection, writeConnection, DEFAULT_BASE } from "./connection.mjs";
 import { h, newId, badge, showError, transcript, toolDefinitions } from "./advanced/ui.mjs";
-import { ROUNDS, STEPS, loadWorkflow, saveWorkflow, resolveRound, stepHref, validateRubric, addToolCriteria } from "./workflow.mjs";
+import { ROUNDS, STEPS, loadWorkflow, saveWorkflow, resolveRound, stepHref, validateRubric, starterJudge, addToolCriteria } from "./workflow.mjs";
 import { exerciseNavigation, roundPicker } from "./workflow-ui.mjs";
 
 const $ = selector => document.querySelector(selector);
@@ -31,7 +31,7 @@ try {
   scenario = data.scenarios.find(item => item.id === round.id);
   templates = prompts.judges;
   const advice = templates.find(template => template.id === "career-advice");
-  judge = restoreJudge(storage, advice, newId).judge;
+  judge = restoreJudge(storage, starterJudge(advice), newId).judge;
   if (step === "cases") renderCases();
   if (step === "rubric") setupRubric();
   if (step === "judge") setupInstructions();
@@ -150,18 +150,20 @@ function setupRubric() {
   renderCriteria();
   $("#judge-builder").disabled = false;
   $("#judge-builder").addEventListener("input", event => {
-    if (event.target.dataset.field === "name") {
-      const card = event.target.closest(".criterion-editor");
-      const name = event.target.value.trim() || "New criterion";
-      card.querySelector("legend").textContent = name;
-      card.querySelector("button").setAttribute("aria-label", `Remove ${name}`);
+    const card = event.target.closest(".criterion-editor");
+    if (card && (event.target.dataset.field === "name" || event.target.dataset.field === "rubric")) {
+      const name = card.querySelector('[data-field="name"]').value.trim() || "New criterion";
+      const empty = !card.querySelector('[data-field="rubric"]').value.trim();
+      card.classList.toggle("criterion-needs-rubric", empty);
+      card.querySelector("legend").textContent = empty ? `${name} · your turn` : name;
+      card.querySelector(".criterion-remove").setAttribute("aria-label", `Remove ${name}`);
     }
     persistSafely();
   });
   $("#load-template").addEventListener("click", () => {
     readPage();
     const template = templates.find(item => item.id === $("#judge-template").value);
-    judge.criteria = template ? structuredClone(template.criteria) : [];
+    judge.criteria = template ? structuredClone(template.criteria).map(({ starterBlank, placeholder, ...criterion }) => criterion) : [];
     renderCriteria(); persistSafely();
     $("#add-criterion").focus();
   });
@@ -179,10 +181,21 @@ function setupRubric() {
   });
 }
 
+function exampleForCriterion(id) {
+  for (const template of templates) {
+    const match = template.criteria.find(item => item.id === id);
+    if (match) return match;
+  }
+  return null;
+}
+
 function renderCriteria() {
   $("#criteria").replaceChildren(...judge.criteria.map(criterion => {
-    const card = h("fieldset", { class: "criterion-editor", "data-id": criterion.id });
-    card.append(h("legend", {}, criterion.name || "New criterion"));
+    const example = exampleForCriterion(criterion.id);
+    const empty = !criterion.rubric?.trim();
+    const labelName = criterion.name || "New criterion";
+    const card = h("fieldset", { class: `criterion-editor${empty ? " criterion-needs-rubric" : ""}`, "data-id": criterion.id });
+    card.append(h("legend", {}, empty ? `${labelName} · your turn` : labelName));
     const fields = h("div", { class: "criterion-fields" });
     for (const [field, label] of [["name", "Criterion name"], ["target", "Evaluate"], ["threshold", "Pass at"]]) {
       const input = field === "target"
@@ -191,14 +204,31 @@ function renderCriteria() {
       input.value = criterion[field];
       fields.append(h("label", {}, [h("span", { class: "field-label" }, label), input]));
     }
-    const rubric = h("textarea", { "data-field": "rubric", rows: 3 });
+    const rubric = h("textarea", {
+      "data-field": "rubric",
+      rows: 4,
+      placeholder: example?.placeholder || "Describe what this criterion checks and anchor the 1–5 scale (e.g. 1: fails …, 3: partial …, 5: strong …).",
+    });
     rubric.value = criterion.rubric;
-    const remove = h("button", { type: "button", class: "ghost tiny danger", "aria-label": `Remove ${criterion.name || "New criterion"}` }, "Remove");
+    const actions = h("div", { class: "criterion-actions" });
+    if (example?.rubric) {
+      const fill = h("button", { type: "button", class: "ghost tiny", "aria-label": `Use example rubric for ${labelName}` }, "Use example");
+      fill.addEventListener("click", () => {
+        rubric.value = example.rubric;
+        card.classList.remove("criterion-needs-rubric");
+        card.querySelector("legend").textContent = card.querySelector('[data-field="name"]').value.trim() || "New criterion";
+        persistSafely();
+        rubric.focus();
+      });
+      actions.append(fill);
+    }
+    const remove = h("button", { type: "button", class: "ghost tiny danger criterion-remove", "aria-label": `Remove ${labelName}` }, "Remove");
     remove.addEventListener("click", () => {
       readPage(); judge.criteria = judge.criteria.filter(item => item.id !== criterion.id);
       renderCriteria(); persistSafely(); $("#add-criterion").focus();
     });
-    card.append(fields, h("label", {}, [h("span", { class: "field-label" }, "Rubric"), rubric]), remove);
+    actions.append(remove);
+    card.append(fields, h("label", {}, [h("span", { class: "field-label" }, "Rubric (1–5 anchors)"), rubric]), actions);
     return card;
   }));
 }
