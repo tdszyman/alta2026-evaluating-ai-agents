@@ -3722,6 +3722,11 @@
         }
       ],
       "summary": "Observability and evaluation product. The primary-list posts by Voss and Winston are on this site. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary_md": "Arize offers two products for AI teams: Arize AX, a managed service that records what an agent does at each step (called tracing) and scores its results with automated checks (called evaluations, or evals), and Phoenix, an open-source tool that can run on your own computer or servers to do the same. The site says teams use these tools to find failures, measure quality, and improve prompts, models and workflows.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 10:25 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
       "mentions": [],
       "note": null,
       "featured_rank": null,
@@ -3754,6 +3759,11 @@
         "Bedrock AgentCore"
       ],
       "summary": "AWS’s overview of Amazon Bedrock AgentCore, which it calls “an agentic platform for building, deploying, and operating highly effective agents securely at scale”. It lists AgentCore’s services, including Runtime, Memory, Gateway, Identity, Observability, Evaluations, Registry and Policy, which it describes as “deterministic control” over what agents may do, applied to tool calls through the Gateway. Part 1 cites it for the platform’s name and as an example of a rule-based protection.",
+      "summary_md": "Amazon Bedrock AgentCore is a set of AWS services for building, running and monitoring AI agents, and AWS says they work with any open-source agent framework and any foundation model. They include a runtime for running agents, memory, a gateway that turns existing APIs and services into tools an agent can call, identity and sign-in, observability (recording each step an agent takes so it can be inspected), automated evaluations, and a policy service that checks each tool call against rules before it runs.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 10:25 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
       "note": "Read on 6 November 2026.",
       "featured_rank": null,
       "abstract": null
@@ -3781,6 +3791,11 @@
         "LangSmith"
       ],
       "summary": "LangChain’s product page for LangSmith, its agent observability and evaluation platform. It lists agent tracing, production monitoring with “Online LLM-as-judge and code evals”, and trajectory monitoring. Part 1 cites it for the platform’s name and as an example of judges and code checks running side by side.",
+      "summary_md": "LangSmith is LangChain’s product for recording what AI agents do (called tracing), monitoring them in production and scoring their behaviour with automated checks, including online LLM-as-judge (a language model that grades live agent outputs) and code-based checks. The page also lists cost tracking, alerts, grouping of traces into common failure patterns and self-hosting, and says LangSmith works with any agent framework, not only LangChain.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 10:25 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
       "note": "Read on 6 November 2026.",
       "featured_rank": null,
       "abstract": null
@@ -3881,6 +3896,11 @@
       ],
       "mentions": [],
       "summary": "Google Cloud’s overview of its Gemini Enterprise Agent Platform, which it describes as a unified platform to build, deploy, govern and optimize enterprise AI agents, organised into four pillars: Build, Scale, Govern and Optimize. Its architecture figure places each agent in Agent Runtime with its own Agent Identity, behind Agent Gateways to users, tools and other agents, under governance (Agent Registry, policies and AI protection) and agent observability. Part 1 redraws that figure to show where evals and LLM judges sit among the controls around an agent.",
+      "summary_md": "This is Google Cloud’s documentation for Gemini Enterprise Agent Platform, a set of tools for building, running and improving AI agents, which the page calls an evolution of Vertex AI. It groups the tools into four areas: Build (such as the Agent Development Kit, a code framework, and Agent Studio, a visual designer), Scale (Agent Runtime, which runs agents, plus memory and session storage), Govern (Agent Identity, Agent Registry, Agent Gateway and policies) and Optimize (agent evaluation, simulation and observability).",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 10:25 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
       "note": "Read on 5 November 2026. The page’s figure has the alt text “Agent Platform is organized around four key pillars”, but it shows the agent architecture, not the four pillars.",
       "featured_rank": null,
       "abstract": null
@@ -3906,6 +3926,11 @@
       ],
       "mentions": [],
       "summary": "Google Cloud’s description of the governance parts of its agent platform and how they work together: Agent Identity (who made the request), Agent Registry (which destinations are approved), policies including Model Armor content filters (what actions are permitted), Agent Gateway (where policies are enforced) and agent observability. It calls the Model Armor filters “AI security guardrails”. Part 1 uses it for the descriptions of those components.",
+      "summary_md": "This is Google Cloud’s documentation for Agent Gateway, the point where an agent’s traffic enters and leaves and where rules are applied to it, such as which tools and services the agent may reach and what content may pass through. Each agent gets its own identity, approved destinations are listed in a registry, and Model Armor (filters that can be attached to the gateway to scan prompts and tool responses for prompt injection, data leaks and harmful content; prompt injection is text that tries to make the model follow hidden instructions) is one of the protections; the page notes that some options are in limited preview or coming soon.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 10:25 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
       "note": "Read on 5 November 2026. The page says support for some runtimes and policy types is coming soon.",
       "featured_rank": null,
       "abstract": null
@@ -3933,6 +3958,11 @@
       ],
       "mentions": [],
       "summary": "Google Cloud’s launch post for Gemini Enterprise Agent Platform, the evolution of Vertex AI. It describes the Build, Scale, Govern and Optimize pillars; under Optimize it names Agent Simulation, Agent Evaluation with multi-turn autoraters on live traffic, and Agent Observability, and it says Agent Anomaly Detection uses an LLM-as-a-judge framework to flag unusual reasoning. Part 1 cites it as an industry view of where evaluation sits in agent governance.",
+      "summary_md": "This is Google Cloud’s launch post for Gemini Enterprise Agent Platform, which the post calls the evolution of Vertex AI, Google’s earlier AI development platform. The post describes tools for building agents (a visual designer and a code framework), for running them at scale, for controlling them through identities and a registry of approved tools, and for checking their quality through simulated conversations, automated scoring of live traffic and tracing.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 10:25 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
       "note": "The authors are Google Cloud vice presidents: Michael Gerstenhaber (Product Management, Gemini) and Michael Bachman (Cloud Foundations).",
       "featured_rank": null,
       "abstract": null
