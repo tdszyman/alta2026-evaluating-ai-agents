@@ -209,16 +209,16 @@
   color: var(--deck-soft);
 }
 
-/* Evaluate: two short points, large, and nothing else. */
+/* Evaluate: two short headings, each with two dot points underneath. */
 
-.reveal .cx-eval-slide .cx-eval ul {
+.reveal .cx-eval-slide .cx-eval > ul {
   margin: 0 auto;
   padding: 0;
   max-width: 980px;
   list-style: none;
 }
 
-.reveal .cx-eval-slide .cx-eval li {
+.reveal .cx-eval-slide .cx-eval > ul > li {
   margin: 0 0 40px;
   padding-left: 28px;
   border-left: 6px solid var(--deck-accent);
@@ -227,7 +227,25 @@
   color: var(--deck-ink);
 }
 
-.reveal .cx-eval-slide .cx-eval li:last-child { margin-bottom: 0; }
+.reveal .cx-eval-slide .cx-eval > ul > li:last-child { margin-bottom: 0; }
+
+.reveal .cx-eval-slide .cx-eval > ul > li > ul {
+  margin: 14px 0 0;
+  padding-left: 28px;
+  list-style: disc;
+  max-width: none;
+}
+
+.reveal .cx-eval-slide .cx-eval > ul > li > ul > li {
+  margin: 0 0 8px;
+  padding-left: 0;
+  border-left: 0;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--deck-soft);
+}
+
+.reveal .cx-eval-slide .cx-eval > ul > li > ul > li:last-child { margin-bottom: 0; }
 
 .reveal .cx-eval-slide .cx-eval-sub {
   display: block;

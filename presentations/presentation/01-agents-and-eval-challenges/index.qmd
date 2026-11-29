@@ -630,8 +630,12 @@ A complicated system also has many parts, but every connection is designed and c
 ## How to evaluate complex and complicated systems {#evaluate-complex-and-complicated .complexity-slide .cx-eval-slide .centre-body}
 
 ::: {.cx-eval}
-- **Evaluate with a mix** [Deterministic, rule-based checks suit the complicated parts. LLM-as-judge suits the complex behaviour.]{.cx-eval-sub}
-- **Test the components and the whole system** [Each part can pass its own checks while the agent as a whole misbehaves.]{.cx-eval-sub}
+- **Evaluate with a mix**
+  - Deterministic checks suit the complicated parts.
+  - Non-deterministic checks, like LLM-as-judge, suit the complex behaviour.
+- **Test at multiple levels**
+  - Each component (tool, skill, subagent, etc.) should be tested on its own.
+  - The agent as a whole must also be tested.
 :::
 
 ::: {.notes}
