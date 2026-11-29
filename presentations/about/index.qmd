@@ -1,60 +1,175 @@
 ---
 title: "About"
-subtitle: "The tutorial, the contributors, and how this site is made"
+subtitle: "The tutorial, the afternoon schedule, the presenters, and how this site is made"
 format: html
 ---
 
-This site is the public companion to **Evaluating AI Agents with LLM-as-a-Judge**, afternoon Tutorial 2 at [ALTA 2026](https://alta2026.alta.asn.au/program#afternoon-tutorial), on Monday 30 November 2026. It holds the slide decks, a hands-on judge, and a reading list. The program abstract is the scope: agent evaluation is harder than scoring a single NLP output, LLM-as-a-judge is one way to score open-ended behaviour, and the tutorial includes a practical exercise plus the reliability problems that come with it.
+This site is the public companion to **Evaluating AI Agents with LLM-as-a-Judge**, afternoon Tutorial 2 at [ALTA 2026](https://alta2026.alta.asn.au/program#afternoon-tutorial), on Monday 30 November 2026 at [Deakin Downtown, Melbourne](https://alta2026.alta.asn.au/venue/). It holds the [slide decks](../presentation/), the browser-based [hands-on exercise](../hands-on/), and the [reading list](../bibliography/).
 
-## Contributors
+AI agents plan, use tools, and carry on multi-turn interactions, which makes evaluating them harder than scoring a single NLP output. The afternoon introduces how LLM-as-a-judge evaluates open-ended agent behaviour, includes a practical exercise where participants design and run a judge, and closes with the reliability limits and open research questions that come with judge-based evaluation.
 
-Roles below are the ones published on the ALTA program. Terrence Szymanski presents Part 1, Parvin Zarei Eskikand Part 2, Yelaman Abdullin Part 3, and Sara Mirabi Part 4. Longer bios are written by each person; those still to come are marked.
+```{=html}
+<dl class="about-meta">
+  <div class="about-meta-item">
+    <dt>When</dt>
+    <dd>Monday 30 November 2026, 1:00–4:00 pm (2.5 hours of content and a 30-minute afternoon tea)</dd>
+  </div>
+  <div class="about-meta-item">
+    <dt>Where</dt>
+    <dd><a href="https://alta2026.alta.asn.au/venue/">Deakin Downtown</a>, Melbourne — Level 12, Tower 2, Collins Square, 727 Collins St, Docklands</dd>
+  </div>
+  <div class="about-meta-item">
+    <dt>Prerequisites</dt>
+    <dd>Basic familiarity with machine learning, NLP, and large language models. No prior experience with AI agents or LLM-as-a-judge is required.</dd>
+  </div>
+  <div class="about-meta-item">
+    <dt>Hands-on exercise</dt>
+    <dd>Part 3 runs in a web browser from the <a href="../hands-on/">Hands-on</a> page. Use your laptop if you brought one. Inspecting cases and writing a rubric work without an API key; running the judge uses an API key for OpenRouter or another supported endpoint, kept in your browser.</dd>
+  </div>
+</dl>
+```
 
+## Schedule
+
+The afternoon runs in two sessions and four parts, opening with a short [Intro](../presentation/00-intro/) inside Part 1’s slot. Each part’s time includes questions.
+
+```{=html}
+<ol class="schedule-list">
+  <li class="schedule-session">
+    <span class="schedule-time"></span>
+    <span class="schedule-what"><strong>Session 1</strong> · Foundations of AI Agent Evaluation</span>
+    <span class="schedule-len">70 min</span>
+  </li>
+  <li class="schedule-part">
+    <span class="schedule-time">1:00</span>
+    <span class="schedule-what">
+      <span class="schedule-part-num">Part 1</span>
+      <a href="../presentation/01-agents-and-eval-challenges/">AI Agents and Evaluation Challenges</a>
+      <span class="schedule-meta">Terrence Szymanski · Opens with the <a href="../presentation/00-intro/">Intro</a>; agents, tool use, why final-answer scoring is not enough, and where LLM judges fit.</span>
+    </span>
+    <span class="schedule-len">35 min</span>
+  </li>
+  <li class="schedule-part">
+    <span class="schedule-time">1:35</span>
+    <span class="schedule-what">
+      <span class="schedule-part-num">Part 2</span>
+      <a href="../presentation/02-llm-as-judge-methods/">LLM-as-a-Judge Methods</a>
+      <span class="schedule-meta">Parvin Zarei Eskikand · Deterministic vs judge-based evaluation, criteria, rubrics, scales, prompt patterns, and trade-offs with rules and human review.</span>
+    </span>
+    <span class="schedule-len">35 min</span>
+  </li>
+  <li class="schedule-break">
+    <span class="schedule-time"><span class="tbc">2:10</span></span>
+    <span class="schedule-what">Afternoon tea</span>
+    <span class="schedule-len">30 min</span>
+  </li>
+  <li class="schedule-session">
+    <span class="schedule-time"></span>
+    <span class="schedule-what"><strong>Session 2</strong> · Practical Evaluation of AI Agents</span>
+    <span class="schedule-len">80 min</span>
+  </li>
+  <li class="schedule-part schedule-hands">
+    <span class="schedule-time"><span class="tbc">2:40</span></span>
+    <span class="schedule-what">
+      <span class="schedule-part-num">Part 3</span>
+      <a href="../presentation/03-hands-on-exercise/">Hands-on Agent Evaluation Exercise</a>
+      <span class="schedule-meta">Yelaman Abdullin · 10-minute intro, then the <a href="../hands-on/">hands-on exercise</a>: build a rubric and LLM judge for a tool-using agent, run it over test cases, and inspect outcomes.</span>
+      <span class="schedule-hands-note"><strong>Hands-on:</strong> use your laptop if you brought one.</span>
+    </span>
+    <span class="schedule-len">50 min</span>
+  </li>
+  <li class="schedule-part">
+    <span class="schedule-time">3:30</span>
+    <span class="schedule-what">
+      <span class="schedule-part-num">Part 4</span>
+      <a href="../presentation/04-reliability-and-future/">Reliability, Limitations, and Future Directions</a>
+      <span class="schedule-meta">Sara Mirabi · Judge consistency, robustness, cost, failure modes, good practice, and open research.</span>
+    </span>
+    <span class="schedule-len">30 min</span>
+  </li>
+  <li class="schedule-break">
+    <span class="schedule-time">4:00</span>
+    <span class="schedule-what">End</span>
+    <span class="schedule-len"></span>
+  </li>
+</ol>
+<p class="schedule-footnote">Times as planned on 24 November 2026. Times with a <span class="tbc">dotted underline</span> are to be confirmed with the ALTA organisers (the conference site lists afternoon tea at 2:00–2:30).</p>
+```
+
+## Presenters
+
+The four presenters, in presenting order, as introduced in the [Intro slides](../presentation/00-intro/) and listed on the [ALTA 2026 program](https://alta2026.alta.asn.au/program#afternoon-tutorial).
+
+<!-- TODO: Parvin to confirm her bio and supply a photo if desired; Yelaman to supply a photo if desired. -->
+
+```{=html}
 <div class="person-grid">
 
 <article class="person">
-<h3>Parvin Zarei Eskikand</h3>
-<p>Senior Data Scientist, SEEK</p>
-<p class="note">Bio to be added by this contributor.</p>
+  <div class="person-top">
+    <img class="person-photo" src="../_shared/presenters/terrence-szymanski.jpg" alt="Terrence Szymanski" width="400" height="400">
+    <span class="index">Part 1</span>
+  </div>
+  <h3>Terrence Szymanski</h3>
+  <p class="person-role">Head of Generative AI, SEEK</p>
+  <p class="bio">Terrence is currently Head of Generative AI at SEEK, where he has been leading the development of user-facing generative and agentic AI products. He has worked in industry as a data scientist for over a decade, applying NLP and ML techniques to solve business problems in domains ranging from news media, banking/finance, and employment marketplaces. Before moving into industry, Terrence earned his PhD in Linguistics from the <a href="https://lsa.umich.edu/linguistics">University of Michigan</a> and performed postdoctoral research at the <a href="https://www.insight-centre.org/">Insight Centre</a>, <a href="https://www.ucd.ie/">University College Dublin</a>, with research interests in computational linguistics and NLP covering morphology, historical linguistics, and computational semantics.</p>
 </article>
 
 <article class="person">
-<img class="person-photo" src="../_shared/presenters/terrence-szymanski.jpg" alt="Terrence Szymanski" width="400" height="400">
-<h3>Terrence Szymanski</h3>
-<p>Head of Generative AI, SEEK</p>
-<p class="bio">Terrence is currently Head of Generative AI at SEEK, where he has been leading the development of user-facing generative and agentic AI products. He has worked in industry as a data scientist for over a decade, applying NLP and ML techniques to solve business problems in domains ranging from news media, banking/finance, and employment marketplaces. Before moving into industry, Terrence earned his PhD in Linguistics from the University of Michigan and performed postdoctoral research at University College Dublin, with research interests in computational linguistics and NLP covering morphology, historical linguistics, and computational semantics.</p>
+  <div class="person-top">
+    <span class="index">Part 2</span>
+  </div>
+  <h3>Parvin Zarei Eskikand</h3>
+  <p class="person-role">Senior Data Scientist, SEEK</p>
+  <p class="bio">Parvin is a Senior Data Scientist at SEEK. She completed her PhD in Biomedical Engineering at the University of Melbourne on computational models of the visual cortex, followed by postdoctoral research at the University of Melbourne on neural models of the enteric nervous system and epileptic seizure prediction.</p>
 </article>
 
 <article class="person">
-<h3>Sara Mirabi</h3>
-<p>Deakin University</p>
-<p class="note">Bio to be added by this contributor.</p>
+  <div class="person-top">
+    <span class="index">Part 3</span>
+  </div>
+  <h3>Yelaman Abdullin</h3>
+  <p class="person-role">Senior AI Engineer, StarRez · Macquarie University</p>
+  <p class="bio">Yelaman is a Senior AI Engineer at StarRez and a recent PhD graduate from Macquarie University, with interests in NLP, machine learning, and AI. Before his PhD, he spent a decade in industry working across engineering and technical leadership roles. At StarRez, he works on integrating AI features into the product, focusing on agent harnesses, evaluations, and AI engineering.</p>
 </article>
 
 <article class="person">
-<h3>Yelaman Abdullin</h3>
-<p>Senior AI Engineer, StarRez · Macquarie University</p>
-<p class="bio">Yelaman is a Senior AI Engineer at StarRez and a recent PhD graduate from Macquarie University, with interests in NLP, machine learning, and AI. Before his PhD, he spent a decade in industry working across engineering and technical leadership roles. At StarRez, he works on integrating AI features into the product, focusing on agent harnesses, evaluations, and AI engineering.</p>
+  <div class="person-top">
+    <img class="person-photo" src="../_shared/presenters/sara-mirabi.jpeg" alt="Sara Mirabi" width="800" height="800">
+    <span class="index">Part 4</span>
+  </div>
+  <h3>Sara Mirabi</h3>
+  <p class="person-role">PhD Candidate, School of Information Technology, Deakin University</p>
+  <p class="bio">Research interests in NLP and agentic AI, with applications across healthcare, business, and industry.</p>
+  <p class="bio">10+ years of industry experience, most recently as a Senior Solution Developer, with expertise in system automation and applied AI.</p>
 </article>
 
 </div>
+```
 
 ## Built with coding agents
 
-The repository is the shared notebook for the organisers and for coding agents. `AGENTS.md` tells an agent what is fixed (the program title, the four parts, the date) and what must not be invented (agenda timings, slide claims, rubrics, workshop answers). Skills in `skills/` describe repeatable jobs: rendering these decks, checking that slide citations link to the bibliography pages, and writing the reading summaries on those pages.
+Coding agents were used across three parts of building this tutorial site:
 
-Agents wrote the summaries in the bibliography, and each of those pages labels its summary as AI-generated. Abstracts, when a page has one, are copied from the source rather than rewritten.
+- **Designing the website:** writing HTML and JavaScript, creating style files, integrating Quarto and other libraries, and helping to build the interactive [hands-on app](../hands-on/).
+- **Generating bibliography summaries:** writing the AI summaries of references in the [bibliography](../bibliography/), where each source page labels its summary as an AI-generated summary.
+- **Co-developing the slides with the presenters:** writing the HTML, applying styling and formatting, generating diagrams and graphics, and proposing or refining content and suggesting references. The presenters are responsible for all slide content.
 
 ## How the site runs
 
-The source of truth is Markdown and Quarto in this git repository.
+The source of truth is Markdown and Quarto in the [tdszyman/alta2026-evaluating-ai-agents](https://github.com/tdszyman/alta2026-evaluating-ai-agents) GitHub repository.
 
 - **GitHub** stores the files. Tutorial content is reviewed in pull requests. Trackable work can be a GitHub Issue. Discussions are there for questions that are not a decision yet. A GitHub Actions workflow on `main` renders the site and deploys GitHub Pages.
 - **Quarto** builds the HTML pages (home, this page, the presentation landing, the hands-on page, and the bibliography).
-- **Reveal.js**, through Quarto, builds the slide decks: the intro and Parts 1 to 4. Shared chrome (the top bar, slide list, search, and fading edge arrows) lives under `presentations/_shared/`. A part can replace that styling in its own file.
-- **The hands-on app** is separate static HTML, CSS, and JavaScript under `workshop/app/`, published at `/hands-on/app/`. The Hands-on page links to it and opens it in a new tab. The app calls the OpenRouter API from the browser. The API key stays in the participant’s browser.
+- **Reveal.js**, through Quarto, builds the slide decks: the intro and Parts 1 to 4. Shared chrome (the top bar, slide list, search, clock, and fading edge arrows) lives under `presentations/_shared/`. A part can replace that styling in its own file.
+- **The hands-on app** is separate static HTML, CSS, and JavaScript under `workshop/app/`, published at `/hands-on/app/`. The [Hands-on](../hands-on/) page links to it and opens it in a new tab. Only the judge makes model calls (to OpenRouter or another supported endpoint), and any API key stays in the participant’s browser.
 - **The bibliography** is generated from `knowledge/bibliography.json`. Slide links of the form `bibliography/<id>/` are collected back onto each source page.
 
-The published URL is <https://tdszyman.github.io/alta2026-evaluating-ai-agents/>.
+The published site is <https://tdszyman.github.io/alta2026-evaluating-ai-agents/> and the source repository is <https://github.com/tdszyman/alta2026-evaluating-ai-agents>.
 
-[Back to home →](../)
+```{=html}
+<div class="link-row">
+  <a href="../presentation/00-intro/">Open the Intro slides →</a>
+  <a href="../">Back to home →</a>
+</div>
+```
