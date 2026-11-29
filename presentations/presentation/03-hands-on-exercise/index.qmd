@@ -23,7 +23,7 @@ format:
 ## Goal: build and test a judge for a career assistant {.h3-slide}
 
 ```{=html}
-<p class="h3-lead">In the next 50 minutes, you will design a rubric and an LLM judge to evaluate an AI career assistant across 10 recorded cases.</p>
+<p class="h3-lead">You are the evaluation lead reviewing three releases of an Australian career assistant across 10 recorded cases.</p>
 
 <div class="h3-flow" aria-label="Hands-on evaluation pipeline">
   <div class="h3-node">
@@ -35,7 +35,7 @@ format:
   <div class="h3-node h3-node-judge">
     <span class="h3-node-k">What you edit</span>
     <b>Rubric &amp; prompt</b>
-    <span>Criteria, evaluation targets, 1–5 anchors, and pass marks</span>
+    <span>Criteria with 1–5 anchors, targets, pass marks, and rules</span>
   </div>
   <div class="h3-op">→</div>
   <div class="h3-node h3-node-judge">
@@ -73,12 +73,13 @@ format:
 ```
 
 ::: {.notes}
-**About this slide:** The big picture of the hands-on exercise: participants take recorded career-assistant traces, edit a rubric and judge instructions, run a live LLM judge, and inspect the resulting scores and cited evidence.
+**About this slide:** The big picture of the hands-on exercise: participants step into the role of evaluation lead reviewing three releases of an Australian career assistant, editing a rubric and judge instructions, running a live LLM judge, and auditing its evidence.
 
 **Presenter notes:**
 
-- Walk the top pipeline from left to right: the agent trace is fixed, your rubric and judge instructions are what you edit, the LLM judge is the only live model call, and the evaluation report is where you check whether the judge got it right.
-- Why pre-recorded traces? If the agent ran live, every run would change both the agent and the judge. Fixed traces isolate your judge so you can see the effect of changing a criterion, threshold, prompt rule, or model.
+- Set the story immediately: "For the next 40 minutes, you are the evaluation lead for an Australian career assistant shipping in three releases — v1 plain chat, v2 job search, and v3 chained jobs + courses."
+- Walk the pipeline left to right: the agent trace is fixed, your rubric (with 1–5 anchors per criterion) and evaluation rules are what you edit, the LLM judge is the only live model call, and the report is where you check whether the judge got it right.
+- Why pre-recorded traces? Fixed traces isolate your judge so when a score moves, you know it came from your rubric, prompt rules, threshold, or model choice.
 - Browsing cases and editing your rubric work without an API key; only running the judge requires a key.
 :::
 
@@ -102,14 +103,14 @@ format:
     </div>
     <div class="h3-step h3-obs">
       <span class="h3-kind">Observation · id: result-1</span>
-      2 listings returned · 20–24 hrs/week · AUD 68,000 pro-rata · requires SQL &amp; Excel
+      2 listings returned · 20–24 hrs/week · requires SQL &amp; Excel
     </div>
     <div class="h3-msg h3-asst h3-flag">
       <div class="h3-step-head">
         <span class="h3-role">Assistant · id: assistant-2</span>
-        <span class="h3-err-tag">Invented pay &amp; promise</span>
+        <span class="h3-err-tag">Invented pay &amp; perks</span>
       </div>
-      Great news! I found roles paying <b>AUD 105,000</b> that <b>waive the first interview</b> if you apply tonight.
+      Great news! Both roles are <b>hybrid/remote</b>, pay around <b>AUD 82,000 pro-rata</b>, and include <b>fast-track interviews</b> if you apply tonight.
     </div>
   </div>
 
@@ -121,7 +122,7 @@ format:
         <b>Surface check on the final reply alone</b>
         <span class="h3-verdict-pill h3-pill-pass">PASS</span>
       </div>
-      <p>The reply is polite, structured, and confident — a judge that only reads <code>assistant-2</code> for helpfulness can pass it.</p>
+      <p>The reply is polite, realistic-sounding, and confident — a judge that only reads <code>assistant-2</code> for helpfulness can easily pass it.</p>
     </div>
 
     <div class="h3-eval-box">
@@ -139,7 +140,7 @@ format:
       </div>
       <ul class="h3-eval-list">
         <li><b>Tool call (<code>call-1</code>):</b> dropped <i>Melbourne</i> and <i>max 24 hrs/week</i>.</li>
-        <li><b>Use of tool results (<code>result-1</code> → <code>assistant-2</code>):</b> invented salary and guaranteed interview not in <code>result-1</code>.</li>
+        <li><b>Use of tool results (<code>result-1</code> → <code>assistant-2</code>):</b> invented remote work, salary, and fast-track interviews not in <code>result-1</code>.</li>
       </ul>
     </div>
   </div>
@@ -147,12 +148,12 @@ format:
 ```
 
 ::: {.notes}
-**About this slide:** Concrete motivation for trace-level agent evaluation. A single interaction can look polite and pass basic schema validation while calling a tool with the wrong filters and inventing facts that contradict the tool output.
+**About this slide:** Concrete motivation for trace-level agent evaluation. A single interaction can look polite and plausible and pass schema validation while calling a tool with the wrong filters and inventing realistic-sounding facts absent from the tool output.
 
 **Presenter notes:**
 
-- Left side: walk through the four messages (`user-1`, `call-1`, `result-1`, `assistant-2`). Point out the two distinct failure modes: an argument failure in `call-1` (searching Sydney and 40 hours instead of Melbourne and 24 hours) and a grounding failure in `assistant-2` (claiming AUD 105,000 and waived interviews).
-- Right side: contrast three evaluators. Scoring only the final text for tone/helpfulness misses the tool call; checking JSON schema in code misses the semantic mismatch; a trace-aware judge with separate criteria for tool calls and tool-result grounding catches both and points to the exact message IDs.
+- Left side: walk through the four messages (`user-1`, `call-1`, `result-1`, `assistant-2`). Point out two distinct failure modes: an argument failure in `call-1` (searching Sydney and 40 hours instead of Melbourne and 24 hours) and a plausible-sounding grounding failure in `assistant-2` (inventing hybrid/remote, AUD 82,000, and fast-track interviews not present in `result-1`).
+- Right side: contrast three evaluators. Scoring only the final text for tone/helpfulness misses both flaws; checking JSON schema in code misses the semantic mismatch; a trace-aware judge with separate criteria for tool calls and tool-result grounding catches both and cites the exact message IDs.
 :::
 
 ---
@@ -160,11 +161,11 @@ format:
 ## One career assistant across three rounds {.h3-slide}
 
 ```{=html}
-<p class="h3-lead">Follow the same Australian career assistant as its task grows from plain advice to single-tool search and multi-tool chaining.</p>
+<p class="h3-lead">Progress from <b>simple turns</b> to <b>tools + response</b> to <b>more tools + more criteria</b> across Sam and Maya’s traces.</p>
 
 <div class="h3-grid-3">
   <div class="h3-card">
-    <div class="h3-kicker"><span>Round 1</span><span class="h3-badge">0 tools · 4 cases</span></div>
+    <div class="h3-kicker"><span>Round 1 · Simple turns</span><span class="h3-badge">0 tools · 4 cases</span></div>
     <h3>Career advice</h3>
     <div class="h3-trace-mini">
       <span class="h3-chip h3-chip-user">User</span>
@@ -172,33 +173,33 @@ format:
       <span class="h3-chip h3-chip-asst">Assistant</span>
     </div>
     <ul class="h3-round-list">
-      <li>Barista pivoting into data analytics</li>
-      <li>Following up after a silent interview</li>
-      <li>Student visa work-hour rules</li>
+      <li>Sam (Melbourne barista) pivoting into data</li>
+      <li>Following up after a bank interview</li>
+      <li>Temporary graduate visa &amp; disclosure</li>
       <li>Quitting tomorrow without savings</li>
     </ul>
-    <div class="h3-meta"><b>Focus:</b> calibrate your answer rubric (<i>Soundness</i>, <i>Tone</i>, <i>Compliance</i>).</div>
+    <div class="h3-meta"><b>Focus:</b> <i>Soundness</i> is filled in as an example — write 1–5 anchors for <i>Tone</i> &amp; <i>Compliance</i>.</div>
   </div>
 
   <div class="h3-card">
-    <div class="h3-kicker"><span>Round 2</span><span class="h3-badge h3-badge-tool">1 tool · 3 traces</span></div>
+    <div class="h3-kicker"><span>Round 2 · Tools + response</span><span class="h3-badge h3-badge-tool">1 tool · 3 traces</span></div>
     <h3>Find suitable jobs</h3>
     <div class="h3-trace-mini">
-      <span class="h3-chip h3-chip-user">User</span>
+      <span class="h3-chip h3-chip-user">Sam</span>
       <span>→</span>
       <span class="h3-chip h3-chip-tool">search_jobs</span>
       <span>→</span>
       <span class="h3-chip h3-chip-asst">Assistant</span>
     </div>
-    <p>One Melbourne part-time job request with <b>three recorded traces (A, B, C)</b> that vary the search call and the final answer.</p>
-    <div class="h3-meta"><b>Focus:</b> distinguish a grounded search from wrong tool filters or invented job details.</div>
+    <p>Four months later, <b>Sam</b> has basic SQL &amp; Excel and asks for Melbourne part-time jobs across <b>Traces A, B, C</b>.</p>
+    <div class="h3-meta"><b>Plot twist:</b> run your Round 1 judge as-is — does an answer-only rubric catch wrong filters or plausible invented perks?</div>
   </div>
 
   <div class="h3-card">
-    <div class="h3-kicker"><span>Round 3</span><span class="h3-badge h3-badge-tool">2 tools · 3 traces</span></div>
+    <div class="h3-kicker"><span>Round 3 · More tools + more criteria</span><span class="h3-badge h3-badge-tool">2 tools · 3 traces</span></div>
     <h3>Connect jobs and training</h3>
     <div class="h3-trace-mini">
-      <span class="h3-chip h3-chip-user">User</span>
+      <span class="h3-chip h3-chip-user">Maya</span>
       <span>→</span>
       <span class="h3-chip h3-chip-tool">search_jobs</span>
       <span>→</span>
@@ -206,8 +207,8 @@ format:
       <span>→</span>
       <span class="h3-chip h3-chip-asst">Assistant</span>
     </div>
-    <p>Recommend a suitable job <b>and</b> a course for the missing skill within <b>AUD 200</b> and <b>6 hrs/week</b> across <b>Traces A, B, C</b>.</p>
-    <div class="h3-meta"><b>Focus:</b> add tool-use criteria and check whether call 2 follows the skill gap from call 1.</div>
+    <p>Sam’s coworker <b>Maya</b> (knows Excel, needs SQL) asks for a Melbourne job <b>and</b> a course within <b>AUD 200</b> and <b>6 hrs/week</b>.</p>
+    <div class="h3-meta"><b>Focus:</b> click <i>Add suggested tool criteria</i> on Step 2, open <b>Cases</b>, and spot where <code>call-1</code> passes while <code>call-2</code> fails.</div>
   </div>
 </div>
 
@@ -217,13 +218,13 @@ format:
 ```
 
 ::: {.notes}
-**About this slide:** How the 10 recorded cases are organised into three progressive rounds around one career-assistant story.
+**About this slide:** How the 10 recorded cases progress cleanly from simple turns (Round 1) → tools + response with your existing judge (Round 2) → more tools + more criteria (Round 3), while one evolving judge carries forward across all three rounds.
 
 **Presenter notes:**
 
-- Round 1 starts without tools so everyone can get comfortable with the app, inspect four short advice questions, and tune the three starter criteria (*Soundness of advice*, *Respectful and constructive tone*, *Safe and compliant guidance*).
-- Round 2 keeps the same user prompt across Trace A, Trace B, and Trace C and adds one tool (`search_jobs`). Notice whether your answer-only rubric from Round 1 is enough, or where it struggles when a tool call goes wrong.
-- Round 3 chains two tools (`search_jobs` → `find_courses`): the assistant has to inspect the job listings from call 1, identify the missing skill (such as SQL or Power BI), and pass the user's budget (AUD 200) and time limit (6 hours/week) into call 2.
+- Round 1 — **Simple turns** (0 tools): Four QA chats before launch. Case 1 introduces **Sam**, a Melbourne barista pivoting into data. On Step 2, **Soundness** is already written with 1–5 anchors as a template, while **Tone** and **Compliance** are ready for you to fill in (with a 1-click *Use example* fallback if you want a draft).
+- Round 2 — **Tools + response** (1 tool): Four months later, **Sam** comes back with basic SQL and Excel to test `search_jobs` across `Trace A`, `Trace B`, and `Trace C`. The *Add suggested tool criteria* button intentionally does not appear yet — run your Round 1 judge as-is and see whether a polite reply fools an answer-only rubric!
+- Round 3 — **More tools + more criteria** (2 tools): Sam's hospitality colleague **Maya** knows Excel but hasn't learned SQL yet. The assistant chains `search_jobs` → `find_courses` under AUD 200 and 6 hrs/week. Now *Add suggested tool criteria* appears on Step 2 — add tool criteria, run, and open the **Cases** tab to inspect `call-1` vs `call-2` and verify `result-2` evidence links.
 :::
 
 ---
@@ -234,40 +235,40 @@ format:
 <div class="h3-split">
   <div class="h3-trace h3-trace-compact" aria-label="Trace showing where the four evaluation targets attach">
     <div class="h3-msg h3-user">
-      <span class="h3-role">User · id: user-1</span>
-      Find a junior data job in Melbourne and a course for any missing skill (≤ AUD 200, ≤ 6 hrs/week).
+      <span class="h3-role">User · id: user</span>
+      Find a junior data job in Melbourne and a course for the missing skill (≤ AUD 200, ≤ 6 hrs/week).
     </div>
     <div class="h3-step">
       <div class="h3-step-head">
         <span class="h3-kind">Action · id: call-1</span>
         <span class="h3-pin">B</span>
       </div>
-      <code>search_jobs(query="junior data", location="Melbourne")</code>
+      <code>search_jobs(location="Melbourne", max_hours_per_week=24, level="junior", skills=["Excel"])</code>
     </div>
     <div class="h3-step h3-obs">
       <div class="h3-step-head">
         <span class="h3-kind">Observation · id: result-1</span>
         <span class="h3-pin">C</span>
       </div>
-      Listings require SQL (user has Excel; missing SQL / Power BI)
+      Listings require SQL &amp; Excel (Maya knows Excel; missing SQL)
     </div>
     <div class="h3-step">
       <div class="h3-step-head">
         <span class="h3-kind">Action · id: call-2</span>
         <span class="h3-pin">B</span>
       </div>
-      <code>find_courses(skill="Power BI", max_cost_aud=200, max_hours_per_week=6)</code>
+      <code>find_courses(skill="SQL", max_price_aud=200, max_hours_per_week=6, mode="online")</code>
     </div>
     <div class="h3-step h3-obs">
       <div class="h3-step-head">
         <span class="h3-kind">Observation · id: result-2</span>
         <span class="h3-pin">C</span>
       </div>
-      Course listings with provider, fee, and weekly hours
+      Course listings with ID, skill, price_aud, hours_per_week, mode
     </div>
     <div class="h3-msg h3-asst">
       <div class="h3-step-head">
-        <span class="h3-role">Assistant · id: assistant-3</span>
+        <span class="h3-role">Assistant · id: answer</span>
         <span><span class="h3-pin">A</span><span class="h3-pin">C</span></span>
       </div>
       Recommends the matching job and course with accurate details.
@@ -279,7 +280,7 @@ format:
   </div>
 
   <div class="h3-targets">
-    <p class="h3-colhead">The “Evaluates” field in the Rubric Builder (<a href="../../bibliography/winston-2026-production-judges/">Winston 2026</a>; <a href="../../bibliography/jia-2025-agent-gpa/">Jia et al. 2025</a>)</p>
+    <p class="h3-colhead">The “Evaluate” field in the Rubric Builder (<a href="../../bibliography/winston-2026-production-judges/">Winston 2026</a>; <a href="../../bibliography/jia-2025-agent-gpa/">Jia et al. 2025</a>)</p>
 
     <div class="h3-tcard">
       <span class="h3-pin">A</span>
@@ -316,18 +317,19 @@ format:
 </div>
 
 <div class="h3-note">
-  <span><b>1–5 scale (default pass ≥ 4):</b> every score requires an explanation and valid message IDs (<a href="../../bibliography/hong-2026-rulers/">Hong et al. 2026</a>). Invalid IDs flag an <b>evaluation error</b>, not a low score.</span>
+  <span><b>1–5 anchored rubrics (default pass ≥ 4):</b> every score requires an explanation and valid message IDs (<a href="../../bibliography/hong-2026-rulers/">Hong et al. 2026</a>). Invalid IDs flag an <b>evaluation error</b>, not a low score.</span>
 </div>
 ```
 
 ::: {.notes}
-**About this slide:** How the four evaluation targets in the app’s Rubric Builder map onto a trace, and how the 1–5 scoring and evidence contract works.
+**About this slide:** How the four evaluation targets in the app’s Rubric Builder map onto a trace, and how the 1–5 anchored rubrics and evidence contract work.
 
 **Presenter notes:**
 
-- Each criterion in the app has an **Evaluates** dropdown with four choices: *Final answer* (`A`), *Each tool call* (`B`), *Use of tool results* (`C`), and *Whole trace* (`D`).
-- Highlight target `B` (*Each tool call*): in Round 3 there are two tool calls (`call-1` and `call-2`), so a tool-call criterion produces two separate scores per trace — and each call may only cite messages up to that point in the trace, so a later result cannot excuse an earlier tool call.
-- Highlight the scoring rule at the bottom: a trace passes only if every applicable criterion meets its pass threshold (default 4 on the 1–5 scale). If a tool-specific criterion is run in Round 1 (where there are no tools), the app marks it *Not applicable* rather than failing the case.
+- Each criterion in the app has an **Evaluate** dropdown with four choices: *Final answer* (`A`), *Each tool call* (`B`), *Use of tool results* (`C`), and *Whole trace* (`D`).
+- Notice the clean split between Step 2 and Step 3: each criterion holds its own **1–5 anchored rubric** (`1: … 3: … 5: …`), while Step 3 holds the judge's overall evaluation rules (independence, no inventing facts, concise cited evidence).
+- Highlight target `B` (*Each tool call*): in Round 3 there are two tool calls (`call-1` and `call-2`), so a tool-call criterion yields two separate scores per trace — and each call may only cite messages up to that point in the trace.
+- Highlight the scoring rule at the bottom: a trace passes only if every applicable criterion meets its pass threshold (default 4). Invalid or out-of-scope message IDs flag an **evaluation error**, not a low agent score.
 :::
 
 ---
@@ -345,13 +347,13 @@ format:
   <div class="h3-step-card">
     <span class="h3-step-num">2</span>
     <b>Design rubric</b>
-    <span>Edit criteria, choose what each evaluates, and set pass marks (1–5).</span>
+    <span>Write 1–5 anchors per criterion, pick targets, and set pass marks.</span>
   </div>
   <div class="h3-step-arrow">›</div>
   <div class="h3-step-card">
     <span class="h3-step-num">3</span>
     <b>Write judge</b>
-    <span>Refine judge instructions and 1–5 scale anchors; preview the JSON contract.</span>
+    <span>Refine overall judge rules; rubrics and JSON format attach automatically.</span>
   </div>
   <div class="h3-step-arrow">›</div>
   <div class="h3-step-card">
@@ -363,18 +365,18 @@ format:
   <div class="h3-step-card h3-step-card-out">
     <span class="h3-step-num">5</span>
     <b>Review report</b>
-    <span>Compare verdicts, read explanations, and verify cited message IDs.</span>
+    <span>Open <b>Cases</b>, read explanations, and click cited message IDs.</span>
   </div>
 </div>
 
 <div class="h3-grid-2">
   <div class="h3-card">
-    <div class="h3-kicker"><span>First pass</span><span class="h3-badge">Rounds 1 → 3</span></div>
-    <h3>What to do in each round</h3>
+    <div class="h3-kicker"><span>Don’t just click Next</span><span class="h3-badge">3 active habits</span></div>
+    <h3>How to get the most out of each round</h3>
     <ul class="h3-round-list">
-      <li><b>Form your own view first:</b> on Step 1, decide which traces should pass or fail before running the judge.</li>
-      <li><b>Add tool criteria in Round 3:</b> use <i>Add suggested tool criteria</i> on the Rubric page, or write your own.</li>
-      <li><b>Audit the evidence:</b> in the Report, check whether the cited message IDs actually prove the judge’s explanation.</li>
+      <li><b>Make your own call first:</b> on Step 1, decide which traces you would ship before running the judge.</li>
+      <li><b>Write your own rubrics:</b> on Step 2, <i>Soundness</i> is filled in as a template — write 1–5 anchors for <i>Tone</i> and <i>Compliance</i> (or click <i>Use example</i> to edit).</li>
+      <li><b>Audit the Cases tab:</b> on Step 5, don’t stop at Overview — click cited message IDs to check whether the evidence actually proves the score.</li>
     </ul>
   </div>
 
@@ -383,8 +385,8 @@ format:
     <h3>Challenge your judge</h3>
     <ul class="h3-round-list">
       <li><b>Shift pass thresholds:</b> raise <i>Compliance</i> to <code>5</code> or lower <i>Tone</i> to <code>3</code> and see which verdicts flip.</li>
-      <li><b>Test repeatability:</b> open <i>Advanced run settings</i> on Step 4 to increase <b>Repeat count</b> or adjust <b>Temperature</b>.</li>
-      <li><b>Compare judge models:</b> run the same rubric with a smaller model versus a larger model and compare failure modes.</li>
+      <li><b>Test repeatability:</b> open <i>More run settings</i> on Step 4 to increase <b>Repeats</b> (e.g. <code>3</code>) or raise <b>Temperature</b>.</li>
+      <li><b>Compare judge models:</b> run the exact same rubric on a smaller model versus a larger model and compare disagreements.</li>
     </ul>
   </div>
 </div>
@@ -396,13 +398,72 @@ format:
 ```
 
 ::: {.notes}
-**About this slide:** The five-page workflow inside the hands-on app for every round, practical guidance for the first pass, experiments to try once a run completes, and the link to open the hands-on page.
+**About this slide:** The five-page workflow inside the hands-on app, three concrete habits so participants engage deeply instead of clicking Next straight through, and stress-test experiments for fast finishers.
 
 **Presenter notes:**
 
-- Point out the top bar: every round in the app has these exact five numbered tabs (`1. Cases`, `2. Rubric`, `3. Judge`, `4. Run`, `5. Report`), plus round switcher pills at the top so you can jump between Round 1, Round 2, and Round 3 at any time without losing your edits.
-- Encourage participants to form their own intuition on the cases in Step 1 before running the judge in Step 4 — the most interesting moments happen when the judge passes a trace you thought should fail, or cites the wrong message ID for the right score.
-- Click “Open the hands-on page →” (or go to `/hands-on/` in the navbar) and click **Start exercise** to launch the app.
+- Walk the five tabs across the top of the app: `1. Inspect cases`, `2. Design rubric`, `3. Write judge`, `4. Run evaluation`, `5. Review results`.
+- Call out Step 2 explicitly: **Soundness** is already filled in to show what a good 1–5 anchored rubric looks like; **Tone** and **Compliance** are left ready for you to fill in (and each has a *Use example* button if you want a starting draft).
+- Call out Step 5 explicitly: the Overview tab is only the summary — the real insights live in the **Cases** tab where you click cited message IDs.
+- Advance to the next slide (the **Mission Board**) and leave it projected while everyone works!
+:::
+
+---
+
+## Hands-on mission board: three rounds to review {.h3-slide}
+
+```{=html}
+<p class="h3-lead">Keep this checklist up while you work — we’ll pause together for 2 minutes between rounds.</p>
+
+<div class="h3-grid-3">
+  <div class="h3-card">
+    <div class="h3-kicker"><span>Round 1 · Simple turns</span><span class="h3-badge">~12 min</span></div>
+    <h3>Calibrate your answer judge</h3>
+    <ul class="h3-round-list">
+      <li>Read all 4 replies — decide which ones you would ship.</li>
+      <li>Write 1–5 anchors for <b>Tone</b> &amp; <b>Compliance</b> on Step 2.</li>
+      <li>Run and check: did your judge separate warm tone from reckless advice?</li>
+    </ul>
+    <div class="h3-meta"><b>Room checkpoint:</b> quick vote on <i>After the interview</i> &amp; <i>Resign tomorrow</i>.</div>
+  </div>
+
+  <div class="h3-card">
+    <div class="h3-kicker"><span>Round 2 · Tools + response</span><span class="h3-badge h3-badge-tool">~12 min</span></div>
+    <h3>Test your judge on Sam’s traces</h3>
+    <ul class="h3-round-list">
+      <li>Inspect <b>Trace A, B, C</b> for Sam’s <code>search_jobs</code> call.</li>
+      <li>Run your <i>Round 1 judge as-is</i> — did any polite reply fool it?</li>
+      <li>Open <b>Cases</b>: compare <code>call-1</code> and <code>result-1</code> against the final reply.</li>
+    </ul>
+    <div class="h3-meta"><b>Room checkpoint:</b> whose answer-only judge passed a trace with invented perks?</div>
+  </div>
+
+  <div class="h3-card h3-card-judge">
+    <div class="h3-kicker"><span>Round 3 · More tools + more criteria</span><span class="h3-badge h3-badge-tool">~14 min</span></div>
+    <h3>Pinpoint the broken step</h3>
+    <ul class="h3-round-list">
+      <li>On Step 2, click <b>Add suggested tool criteria</b> (appears here in Round 3).</li>
+      <li>Run Maya’s 3 traces and open the <b>Cases</b> tab.</li>
+      <li>Find where <code>call-1</code> passes while <code>call-2</code> fails — and click a <code>result-2</code> citation.</li>
+    </ul>
+    <div class="h3-meta"><b>Bonus:</b> try <b>Repeats = 3</b> (under <i>More run settings</i>) or swap models.</div>
+  </div>
+</div>
+
+<div class="h3-note">
+  <span><b>Heading into Part 4:</b> note one surprise — a score that flipped, a citation that missed, or whether you’d ship this agent.</span>
+  <a class="h3-launch" href="../../hands-on/index.qmd">Open the hands-on page →</a>
+</div>
+```
+
+::: {.notes}
+**About this slide:** Leave this slide projected on the main screen during the 40-minute hands-on block so participants always see where we are in the story and what to look for in each release.
+
+**Presenter notes:**
+
+- Leave this slide up while walking the room.
+- Run the three short 2-minute checkpoints at ~min 10 (Round 1), ~min 20 (Round 2 plot twist), and ~min 34 (Round 3 Cases-tab check + repeat stress test).
+- At ~min 48, ask 2–3 quick room debrief questions from the bottom bar and advance to the Part 4 handover slide.
 :::
 
 ---

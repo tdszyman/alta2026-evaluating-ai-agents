@@ -51,6 +51,15 @@ export function validateRubric(judge) {
   validateJudge({ ...judge, instructions: "Instructions are edited on the next page." });
 }
 
+export function starterJudge(template) {
+  const next = structuredClone(template);
+  next.criteria = next.criteria.map(({ starterBlank, placeholder, ...criterion }) => ({
+    ...criterion,
+    rubric: starterBlank ? "" : criterion.rubric,
+  }));
+  return next;
+}
+
 export function addToolCriteria(judge, template) {
   const next = structuredClone(judge);
   const existing = new Set(next.criteria.map(criterion => criterion.id));

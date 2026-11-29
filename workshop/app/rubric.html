@@ -28,7 +28,7 @@
     <p id="page-error" class="panel-error" role="alert" hidden></p>
     <section class="stage-panel" aria-labelledby="rubric-heading">
       <h2 id="rubric-heading">What should a good agent do?</h2>
-      <p>Define your criteria and describe what each score should measure. These editable criteria are starting points, not an answer key.</p>
+      <p>Define each criterion and its 1–5 scale anchors. <strong>Soundness</strong> is filled in as an example — write your own rubrics for <strong>Tone</strong> and <strong>Compliance</strong> (or click <em>Use example</em> to start from a draft).</p>
       <fieldset id="judge-builder" disabled>
         <label for="judge-name" class="field-label">Judge name</label>
         <input id="judge-name" type="text" maxlength="100" autocomplete="off">
@@ -50,7 +50,7 @@
           <h3>Criteria</h3>
           <button type="button" class="ghost tiny" id="add-criterion">Add criterion</button>
         </div>
-        <p class="hint">Scores are 1–5. “Pass at” is the lowest passing score. A criterion targeting each tool call produces a separate score for every call.</p>
+        <p class="hint">Scores are 1–5 using each criterion’s own rubric. “Pass at” is the lowest passing score. A criterion targeting each tool call produces a separate score for every call.</p>
         <div id="criteria"></div>
       </fieldset>
     </section>

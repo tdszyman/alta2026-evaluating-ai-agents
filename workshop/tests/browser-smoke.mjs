@@ -109,6 +109,8 @@ try {
   await page.locator("#judge-name").fill("My continuous judge");
   await page.locator('[data-id="sound"] [data-field="rubric"]').fill("Respect the participant's constraints.");
   await page.locator('[data-id="sound"] [data-field="threshold"]').fill("3");
+  await page.locator('[data-id="tone"] [data-field="rubric"]').fill("1: Condescending. 5: Respectful and constructive.");
+  await page.locator('[data-id="compliant"]').getByRole("button", { name: /Use example/ }).click();
   await screenshot(page, "rubric-desktop");
   // Navigate immediately after the final input: no debounce may lose that edit.
   await next(page);

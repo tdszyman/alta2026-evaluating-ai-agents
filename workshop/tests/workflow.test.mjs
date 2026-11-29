@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { WORKFLOW_KEY, ROUNDS, STEPS, loadWorkflow, saveWorkflow, resolveRound, stepHref, validateRubric, addToolCriteria } from "../app/workflow.mjs";
+import { WORKFLOW_KEY, ROUNDS, STEPS, loadWorkflow, saveWorkflow, resolveRound, stepHref, validateRubric, starterJudge, addToolCriteria } from "../app/workflow.mjs";
 
 const { judges } = JSON.parse(await readFile(new URL("../prompts/judges.json", import.meta.url)));
 const advice = judges.find(judge => judge.id === "career-advice");
@@ -58,6 +58,17 @@ test("rubric validation does not require instructions from a later page", () => 
   const invalid = structuredClone(advice);
   invalid.criteria[0].threshold = 1.5;
   assert.throws(() => validateRubric(invalid), /threshold/);
+});
+
+test("starter judge leaves marked criteria blank for participants without mutating template", () => {
+  const original = structuredClone(advice);
+  const fresh = starterJudge(advice);
+  assert.deepEqual(advice, original);
+  assert.ok(fresh.criteria.find(c => c.id === "sound").rubric.trim().length > 0);
+  assert.equal(fresh.criteria.find(c => c.id === "tone").rubric, "");
+  assert.equal(fresh.criteria.find(c => c.id === "compliant").rubric, "");
+  assert.ok(fresh.criteria.every(c => !("starterBlank" in c) && !("placeholder" in c)));
+  assert.throws(() => validateRubric(fresh), /rubric/);
 });
 
 test("suggested tool criteria preserve edits, custom criteria and instructions across rounds", () => {

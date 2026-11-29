@@ -29,8 +29,10 @@
 .stage-panel input:not([type="checkbox"]) { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); padding: .6rem; }
 .stage-panel textarea { min-height: 15rem; }
 .stage-panel .criterion-editor { padding: .8rem; border: 1px solid var(--line); margin-top: 1rem; }
-.stage-panel .criterion-editor textarea { min-height: 6rem; }
+.stage-panel .criterion-editor.criterion-needs-rubric { border-left: 3px solid var(--accent); background: var(--bg); }
+.stage-panel .criterion-editor textarea { min-height: 6.5rem; }
 .stage-panel .criterion-editor input { padding: .5rem; }
+.criterion-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
 .stage-panel .trace-preview { background: var(--bg); }
 .stage-panel .trace-preview > .transcript-panel { border-inline: 0; border-bottom: 0; }
 .page-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; padding-top: .8rem; margin-bottom: 1.5rem; }
@@ -38,6 +40,7 @@
 .page-actions #next-step { margin-left: auto; }
 .rubric-starting-point, .rubric-reference, .more-settings { border: 1px solid var(--line); background: var(--bg); margin-top: 1rem; }
 .rubric-starting-point > :not(summary), .rubric-reference > div { margin: .8rem; }
+.rubric-reference p, .metric-content p, #snapshot-content p, .message p { white-space: pre-line; }
 .more-settings[open] { padding: 0 .8rem .8rem; }
 .more-settings[open] > summary { margin-inline: -.8rem; }
 .more-settings .split { margin-top: .8rem; }

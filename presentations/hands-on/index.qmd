@@ -3,11 +3,11 @@ title: "Hands-on"
 format: html
 ---
 
-Build an LLM judge and evaluate recorded career-assistant interactions in three rounds. Yelaman Abdullin introduces the exercise in [Part 3](../presentation/03-hands-on-exercise/).
+Step into the role of evaluation lead and test an Australian career assistant across three releases. Yelaman Abdullin introduces the exercise in [Part 3](../presentation/03-hands-on-exercise/).
 
-1. **Career advice**: advice without tools.
-2. **Find suitable jobs**: a job search with one tool call.
-3. **Connect jobs and training**: a job search and course lookup with two tool calls.
+1. **Round 1 · Simple turns** (0 tools — *Career advice*): four QA replies, including Sam’s career pivot into data.
+2. **Round 2 · Tools + response** (1 tool — *Find suitable jobs*): four months later, Sam tests `search_jobs` with your Round 1 judge.
+3. **Round 3 · More tools + more criteria** (2 tools — *Connect jobs and training*): Sam’s coworker Maya tests chained `search_jobs` → `find_courses` traces, where you add suggested tool-use criteria.
 
 Each round follows five steps:
 
@@ -17,7 +17,7 @@ Each round follows five steps:
 4. Run evaluation.
 5. Review report.
 
-Your rubric and judge instructions carry forward between rounds. Start with the editable starter rubric or a blank one, and add tool-use criteria when you reach the tool examples. Back and Next links let you revisit each stage. Your work and reports are saved in this browser.
+Your rubric and judge instructions carry forward between rounds. **Soundness** starts filled in as an anchored 1–5 example while **Tone** and **Compliance** are ready for you to write (or load via *Use example*). In Round 3, click **Add suggested tool criteria** on Step 2 to expand your judge for tool calls and tool-result grounding. Back and Next links let you revisit each stage. Your work and reports are saved in this browser.
 
 [Start exercise](app/index.html?round=advice){.app-launch target="_blank" rel="noopener"}
 
