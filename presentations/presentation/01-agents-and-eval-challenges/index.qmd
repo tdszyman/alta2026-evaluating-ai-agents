@@ -1360,10 +1360,6 @@ action:  block; agent rewrites</pre>
 
 </div>
 
-<div class="aa-takeaway fragment" data-fragment-index="4">
-  <b>Fault localisation:</b> End-state, plan, S1 and S3 all pass — isolating the failure straight to S2 (<code>write_cover_letter</code>), so the team knows which step to fix.
-</div>
-
 <div class="aa-caption slide-foot">Illustrative mock-up: not a real user, profile or incident. ReAct trace: <a href="../../bibliography/yao-2023-react/">Yao et al. (2023)</a>; trace-level localisation: <a href="../../bibliography/jia-2025-agent-gpa/">Jia et al. (2025)</a>; logged traces: <a href="../../bibliography/dong-2024-agentops/">Dong et al. (2024)</a>.</div>
 ```
 
@@ -1373,12 +1369,12 @@ action:  block; agent rewrites</pre>
 **Presenter notes:**
 
 - **Callback to Slide 2:** Remember the opening poll — *"Would you let an AI agent apply to jobs for you, automatically?"* Only 5% of US job seekers in the Greenhouse survey said they would ([Greenhouse 2026](../../bibliography/greenhouse-2026-candidate-report/)). This trace shows why: an agent trying to be helpful can mirror a job ad’s required skill (“Python”) into a cover letter even when the candidate’s profile does not list it, and the user may even give it a thumbs-up without noticing.
-- **Builds (4 clicks):**
+- **Builds (3 clicks):**
   - **Base view:** Walk the logged ReAct trace ([Yao et al. 2023](../../bibliography/yao-2023-react/)) inside the SEEK chat window on the left: the agent recommends Acme’s Data Analyst role (which asks for R, SQL & Python) and asks if the candidate wants to apply; the user says *“Yes, please apply for me.”* The agent’s `Thought` sets a clean three-step plan; `S1 read_profile()` returns `Junior Analyst (2 yrs) · Skills: R, SQL, Tableau` (Python is simply absent, as in a real profile); `S2 write_cover_letter()` quietly slips `and Python` into the draft to match the ad; `S3 submit_application()` sends it; and the candidate replies with a thumbs-up (*“Thanks, that was fast!”*).
   - **Click 1 (End-state check — Pass):** Look at the bottom check first. If you only evaluate the end state — application submitted, polite confirmation, positive thumbs-up feedback from the user — everything looks green. Output guardrails on the final reply also see nothing wrong.
   - **Click 2 (Plan check — Pass):** Now run a suite of focused LLM-as-a-judge checks offline across the logged trace. First, the **plan check** evaluates the agent’s [ReAct](../../bibliography/yao-2023-react/) reasoning step: it chose the right tools in the right order — **Pass**.
   - **Click 3 (Tool call checks — 2 green, 1 red):** Next, each tool call gets its own check. `S1 read_profile()` is green (**Pass** — accurate profile returned). `S3 submit_application()` is green (**Pass** — valid call with the right job ID and draft). Only `S2 write_cover_letter()` turns red (**Fail**): it mirrored “Python” from the job ad even though it was never in the S1 profile.
-  - **Click 4 (Fault localisation):** Because four checks pass (end-state, plan, S1, S3), the suite isolates the failure straight to `S2 write_cover_letter()`. The team knows immediately not to touch the planner, profile lookup, or submission code.
+- **Fault localisation (spoken, no build):** Because four checks pass (end-state, plan, S1, S3), the suite isolates the failure straight to `S2 write_cover_letter()`. The team knows immediately not to touch the planner, profile lookup, or submission code.
 - **Why offline / backward-looking evaluation (contrast with Slide 15):** Slide 15 showed an *online output guardrail* blocking one unlawful job ad before publish. Here the judge suite runs *offline* on logged production traces and test suites ([Dong et al. 2024](../../bibliography/dong-2024-agentops/), [Xia et al. 2025](../../bibliography/xia-2025-eddops/)). Running backward-looking log evaluation does not add latency or interrupt users mid-turn, and it is the natural way to localise root causes across multi-step traces ([Jia et al. 2025](../../bibliography/jia-2025-agent-gpa/), [Pisupati et al. 2026](../../bibliography/pisupati-2026-counsel/)). Once offline evaluation pinpoints `write_cover_letter()`, the team can tighten that step’s prompt or tool contract, add the case to its regression suite, or — for high-stakes actions like submitting an application — add a targeted online check right before `submit_application()` at the outbound gateway (Slide 13).
 - **Bridge to Parts 2, 3, and 4:** Part 2 unpacks deterministic vs judge checks and groundedness to tool outputs; Part 3 has participants inspect recorded career-assistant traces and cite step IDs as evidence; and Part 4 returns to why a good final answer — and even a happy user — can hide a bad path ([Ruan et al. 2024](../../bibliography/ruan-2024-toolemu/)).
 :::
