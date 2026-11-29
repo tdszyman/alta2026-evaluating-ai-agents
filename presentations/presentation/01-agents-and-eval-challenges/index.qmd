@@ -729,18 +729,6 @@ A complicated system also has many parts, but every connection is designed and c
   <svg class="tm-links" aria-hidden="true"></svg>
 </div>
 
-<div class="tp-levels" aria-label="LLM-as-a-judge evaluation levels">
-  <span class="tp-levels-label">LLM-as-a-judge levels</span>
-  <ul class="tp-levels-list">
-    <li>Input guardrail</li>
-    <li>Output guardrail</li>
-    <li>Agent step eval</li>
-    <li>Conversation turn eval</li>
-    <li>Multi-turn eval</li>
-    <li>Agent trace eval</li>
-  </ul>
-</div>
-
 <div class="tm-sources slide-foot">Trace parts follow ReAct (<a href="../../bibliography/yao-2023-react/">Yao et al. 2023</a>) and agent observability practice (<a href="../../bibliography/dong-2024-agentops/">Dong et al. 2024</a>). Illustrative conversation.</div>
 
 <script>
@@ -931,12 +919,12 @@ A complicated system also has many parts, but every connection is designed and c
 ```
 
 ::: {.notes}
-**About this slide:** Anatomy of an illustrative two-turn career-assistant trace, naming each part of the trace — the three message roles, reasoning, tool call, step, multi-step, turn, multi-turn, and the trace as a whole — with a quiet strip across the bottom listing the corresponding LLM-as-a-judge evaluation levels so the diagram stays uncluttered. It follows “How to evaluate complex and complicated systems” and sets up “Agent platforms provide the framework” and the two SEEK examples.
+**About this slide:** Anatomy of an illustrative two-turn career-assistant trace, naming each part of the trace — the three message roles, reasoning, tool call, step, multi-step, turn, multi-turn, and the trace as a whole — while the presenter maps the corresponding LLM-as-a-judge evaluation levels onto each level as they speak. It follows “How to evaluate complex and complicated systems” and sets up “Agent platforms provide the framework” and the SEEK examples.
 
 **Presenter notes:**
 
 - The title’s point: an agent trace has distinct layers, and an LLM judge can evaluate it at any of them — from a single message or tool-calling step up to a turn, a multi-turn conversation, or the whole trace.
-- Builds: one trace-part label per click, in order: (1) system message, (2) user message, (3) assistant message, (4) reasoning, (5) tool call, (6) step, (7) multi-step, (8) turn, (9) multi-turn, (10) trace. The last click lights the whole chat, so there is no extra build at the end. The evaluation-levels strip at the bottom stays visible throughout as a quiet anchor for the spoken mapping.
+- Builds: one trace-part label per click, in order: (1) system message, (2) user message, (3) assistant message, (4) reasoning, (5) tool call, (6) step, (7) multi-step, (8) turn, (9) multi-turn, (10) trace. The last click lights the whole chat, so there is no extra build at the end.
 - **Parts of the trace:**
   - *System message:* the developer’s instructions, set before any user input. *User message:* what the person types. *Assistant message:* the model’s reply, which goes back into context for the next call.
   - *Reasoning:* the thought, where the model works out what to do next before it acts (here: no location given, so check the profile).
@@ -944,7 +932,7 @@ A complicated system also has many parts, but every connection is designed and c
   - *Step* and *multi-step:* one pass of thought → action → observation ([Yao et al. 2023](../../bibliography/yao-2023-react/)), or several chained steps before replying (step 2 uses the suburb that step 1 returned).
   - *Turn* and *multi-turn:* one user–assistant exchange, or several turns across a conversation (each call re-sends the history).
   - *Trace:* the end-to-end record of an agent run: messages, LLM calls and tool calls ([Dong et al. 2024](../../bibliography/dong-2024-agentops/)). Also called a trajectory.
-- **LLM-as-a-judge evaluation levels** (named along the bottom strip — map each one onto the trace as you talk):
+- **LLM-as-a-judge evaluation levels** (spoken — map each one onto the trace as you step through the levels):
   - **Input guardrail** *(on the user message):* screens user input before the agent acts — catching prompt injection, off-topic requests, or policy violations. Usually runs inline (low-latency, blocking).
   - **Output guardrail** *(on the assistant message):* checks the model’s reply before the user sees it — catching policy breaches, unlawful content (like the job-ad example coming up), or PII leaks. Runs inline and can block or trigger a rewrite.
   - **Agent step eval / call-level & multi-step eval** *(on a reasoning + tool-call step, or a chain of steps):* evaluates one LLM call or [ReAct](../../bibliography/yao-2023-react/) step — was the reasoning coherent, did it choose the right tool and arguments, and did it respect the observation? Multi-step eval checks whether a sequence of steps makes sense together (e.g. checking the profile before searching jobs).
@@ -965,16 +953,6 @@ A complicated system also has many parts, but every connection is designed and c
 [A mix of deterministic and non-deterministic checks can be applied at multiple levels.]{.gv-sub}
 
 ```{=html}
-<div role="group" class="pf-band pf-band-platforms" aria-label="Examples of agent platforms">
-  <p class="pf-lead">Examples of agent platforms</p>
-  <ul class="pf-cards">
-    <li><span class="pf-logo"><img class="pf-logo-aws" src="images/logo-aws.svg" alt="AWS"></span><b>Amazon Bedrock AgentCore</b><span class="pf-cite">AWS · <a href="../../bibliography/aws-2026-bedrock-agentcore/">AWS 2026</a></span></li>
-    <li><span class="pf-logo"><img src="images/logo-google-cloud.svg" alt="Google Cloud"></span><b>Gemini Enterprise Agent Platform</b><span class="pf-cite">Google Cloud · <a href="../../bibliography/google-cloud-2026-agent-platform-overview/">Google Cloud 2026a</a></span></li>
-    <li><span class="pf-logo"><img src="images/logo-arize.svg" alt="Arize"></span><b>Arize AX</b><span class="pf-cite">Arize · <a href="../../bibliography/arize/">Arize</a></span></li>
-    <li><span class="pf-logo"><img src="images/logo-langchain.svg" alt="LangChain"></span><b>LangSmith</b><span class="pf-cite">LangChain · <a href="../../bibliography/langchain-2026-langsmith/">LangChain 2026</a></span></li>
-  </ul>
-</div>
-
 <div class="gv-fig" role="img" aria-label="Agent architecture, redrawn from Google Cloud’s Gemini Enterprise Agent Platform overview. People reach agents from Gemini Enterprise, Workspace or custom apps through an Agent Gateway. The agent runs in Agent Runtime with its own Agent Identity, and uses memory and a model. A second Agent Gateway sits between the agent and other agents and tools. Above, Governance holds the Agent Registry and Policies and AI protection. Below, agent observability covers the whole path.">
   <svg class="gv-lines" viewBox="0 0 1100 420" aria-hidden="true">
     <path class="gv-dash" d="M270,96 V172 M270,272 V368 M830,96 V172 M830,272 V368"/>
@@ -1020,18 +998,24 @@ A complicated system also has many parts, but every connection is designed and c
   <div class="gv-tag fragment" data-fragment-index="2" style="left:176px; top:104px; width:196px;"><span class="gv-n">2</span><b>At the gateway</b><small>a judge checks traffic in and out</small></div>
   <div class="gv-tag fragment" data-fragment-index="3" style="left:0px; top:334px; width:214px;"><span class="gv-n">3</span><b>Observability metrics</b><small>a judge scores logged traces</small></div>
 </div>
+
+<div role="group" class="pf-band pf-band-platforms" aria-label="Examples of agent platforms">
+  <p class="pf-lead">The diagram above is adapted from <a href="../../bibliography/google-cloud-2026-agent-platform-overview/">Google Cloud’s Agent Platform (Google Cloud 2026a)</a>, but many other agent platforms exist and offer similar features.</p>
+  <ul class="pf-cards">
+    <li><span class="pf-logo"><img class="pf-logo-aws" src="images/logo-aws.svg" alt="AWS"></span><b>Amazon Bedrock AgentCore</b><span class="pf-cite">AWS · <a href="../../bibliography/aws-2026-bedrock-agentcore/">AWS 2026</a></span></li>
+    <li><span class="pf-logo"><img src="images/logo-google-cloud.svg" alt="Google Cloud"></span><b>Gemini Enterprise Agent Platform</b><span class="pf-cite">Google Cloud · <a href="../../bibliography/google-cloud-2026-agent-platform-overview/">Google Cloud 2026a</a></span></li>
+    <li><span class="pf-logo"><img src="images/logo-arize.svg" alt="Arize"></span><b>Arize AX</b><span class="pf-cite">Arize · <a href="../../bibliography/arize/">Arize</a></span></li>
+    <li><span class="pf-logo"><img src="images/logo-langchain.svg" alt="LangChain"></span><b>LangSmith</b><span class="pf-cite">LangChain · <a href="../../bibliography/langchain-2026-langsmith/">LangChain 2026</a></span></li>
+  </ul>
+</div>
 ```
-
-[Where an LLM judge can check the agent in this architecture]{.gv-legend}
-
-[Diagram adapted from Google Cloud’s Agent Platform overview ([Google Cloud 2026a](../../bibliography/google-cloud-2026-agent-platform-overview/)).]{.gv-credit .slide-foot}
 
 ::: {.notes}
 **About this slide:** Combines the agent platform examples and the multi-layer platform architecture figure into one slide. Organisations rarely build every safeguard for an agent themselves: agent platforms provide the framework to apply a mix of deterministic checks (for the complicated parts, such as access rules and tool policies) and non-deterministic checks such as LLM-as-a-judge (for the complex parts) at multiple levels.
 
-Four examples across the top: Amazon Bedrock AgentCore from AWS ([AWS 2026](../../bibliography/aws-2026-bedrock-agentcore/)), Gemini Enterprise Agent Platform from Google Cloud ([Google Cloud 2026a](../../bibliography/google-cloud-2026-agent-platform-overview/)), Arize AX from Arize ([Arize](../../bibliography/arize/)) and LangSmith from LangChain ([LangChain 2026](../../bibliography/langchain-2026-langsmith/)).
+Four examples in a box under the diagram, with the adaptation credit in its heading: Amazon Bedrock AgentCore from AWS ([AWS 2026](../../bibliography/aws-2026-bedrock-agentcore/)), Gemini Enterprise Agent Platform from Google Cloud ([Google Cloud 2026a](../../bibliography/google-cloud-2026-agent-platform-overview/)), Arize AX from Arize ([Arize](../../bibliography/arize/)) and LangSmith from LangChain ([LangChain 2026](../../bibliography/langchain-2026-langsmith/)).
 
-Below, the diagram is adapted from Google Cloud’s Gemini Enterprise Agent Platform overview ([Google Cloud 2026a](../../bibliography/google-cloud-2026-agent-platform-overview/)), launched on 22 April 2026 as the evolution of Vertex AI ([Gerstenhaber and Bachman 2026](../../bibliography/gerstenhaber-2026-agent-platform/)). The component names are Google’s, and the short descriptions in the boxes summarise Google’s documentation:
+The diagram is adapted from Google Cloud’s Gemini Enterprise Agent Platform overview ([Google Cloud 2026a](../../bibliography/google-cloud-2026-agent-platform-overview/)), launched on 22 April 2026 as the evolution of Vertex AI ([Gerstenhaber and Bachman 2026](../../bibliography/gerstenhaber-2026-agent-platform/)). The component names are Google’s, and the short descriptions in the boxes summarise Google’s documentation:
 
 - **Agent Runtime:** the environment agents are deployed and run in, including long-running agents. Memory (Memory Bank) and the model sit beside it.
 - **Agent Identity:** a unique identity for each agent, used for authentication, access control and auditing.
