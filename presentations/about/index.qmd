@@ -100,7 +100,7 @@ The afternoon runs in two sessions and four parts, opening with a short [Intro](
 
 The four presenters, in presenting order, as introduced in the [Intro slides](../presentation/00-intro/) and listed on the [ALTA 2026 program](https://alta2026.alta.asn.au/program#afternoon-tutorial).
 
-<!-- TODO: Parvin to confirm her bio and supply a photo if desired; Yelaman to supply a photo if desired. -->
+<!-- TODO: Parvin to confirm her bio and supply a photo if desired. -->
 
 ```{=html}
 <div class="person-grid">
@@ -126,6 +126,7 @@ The four presenters, in presenting order, as introduced in the [Intro slides](..
 
 <article class="person">
   <div class="person-top">
+    <img class="person-photo" src="../_shared/presenters/yelaman-abdullin.jpg" alt="Yelaman Abdullin" width="512" height="512">
     <span class="index">Part 3</span>
   </div>
   <h3>Yelaman Abdullin</h3>
