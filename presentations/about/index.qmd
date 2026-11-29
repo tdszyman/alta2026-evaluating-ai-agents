@@ -157,7 +157,7 @@ Coding agents were used across three parts of building this tutorial site:
 
 ## How the site runs
 
-The source of truth is Markdown and Quarto in the [tutorial GitHub repository](https://github.com/tdszyman/alta2026-evaluating-ai-agents).
+The source of truth is Markdown and Quarto in the [tdszyman/alta2026-evaluating-ai-agents](https://github.com/tdszyman/alta2026-evaluating-ai-agents) GitHub repository.
 
 - **GitHub** stores the files. Tutorial content is reviewed in pull requests. Trackable work can be a GitHub Issue. Discussions are there for questions that are not a decision yet. A GitHub Actions workflow on `main` renders the site and deploys GitHub Pages.
 - **Quarto** builds the HTML pages (home, this page, the presentation landing, the hands-on page, and the bibliography).
