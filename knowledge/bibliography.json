@@ -3878,11 +3878,16 @@
           "href": "https://deepeval.com/"
         }
       ],
-      "summary": "An open-source library for writing LLM and agent evaluations in tests. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "An open-source Python framework for writing LLM and agent evaluations as tests.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "DeepEval is an open-source Python framework for writing LLM and agent evaluations as pytest-style tests that run in CI/CD or as scripts. It bundles more than 50 research-backed metrics, such as hallucination, faithfulness and answer relevancy, and its LLM-as-a-judge scores come with the reasoning behind each judgment.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "langfuse",
@@ -3903,11 +3908,16 @@
           "href": "https://langfuse.com/docs/evaluation/overview"
         }
       ],
-      "summary": "Tracing and evaluation for LLM applications, including judging production traces. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "A platform for scoring LLM application traces in production and running evaluation experiments before release.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Langfuse is a platform for evaluating LLM applications by scoring live production traces and running experiments on datasets, using LLM-as-a-judge, human annotation or custom evaluators. Its documentation also describes a GitHub Action that runs experiments in CI and fails a pull request when a score falls below a set threshold.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "arize",
@@ -4026,11 +4036,16 @@
           "href": "https://www.ragas.io/"
         }
       ],
-      "summary": "A library of metrics for RAG and, increasingly, agent pipelines. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "An open-source Python library of evaluation metrics for RAG and agent pipelines.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Ragas is an open-source Python library of evaluation metrics, such as faithfulness and context recall, for RAG and agent pipelines. You run the metrics over a set of test cases, score each step of a workflow, and re-run after a change to see which scores moved.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "mlflow",
@@ -4051,11 +4066,16 @@
           "href": "https://mlflow.org/docs/latest/genai/eval-monitor/"
         }
       ],
-      "summary": "Experiment tracking with a genAI evaluation and monitoring section. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "An open-source AI engineering platform with evaluation and production monitoring for LLM and agent applications.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "MLflow is an open-source AI engineering platform whose evaluation and monitoring features score LLM and agent applications with built-in and custom scorers, LLM-as-a-judge, datasets and human feedback. The same measures are used in regression tests and CI/CD and in production monitoring, so quality is tracked from development through production.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "gemini-agent-evals",
@@ -4076,11 +4096,16 @@
           "href": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation"
         }
       ],
-      "summary": "Google’s documentation for evaluating agents on their platform. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "Google's documentation for evaluating agents on the Gemini Enterprise Agent Platform.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "This is Google's documentation for agent evaluation in the Gemini Enterprise Agent Platform, which covers offline evaluations, simulated user conversations, and continuous evaluation with online monitors. It describes automated test-case generation, multi-turn autoraters that grade whole conversations against generated rubrics, and prompt optimisation based on the results.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "google-cloud-2026-agent-platform-overview",
@@ -4193,11 +4218,16 @@
           "href": "https://aws.amazon.com/bedrock/evaluations/"
         }
       ],
-      "summary": "Amazon’s product page for model and agent evaluation on Bedrock. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "AWS's service for evaluating foundation models and RAG workflows on Amazon Bedrock.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Amazon Bedrock Evaluations is AWS's service for scoring foundation models and retrieval or RAG workflows, using automatic metrics, an LLM as a judge, or human evaluation workflows. The product page covers models and RAG systems and does not describe the evaluation of agents.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "veris-ai",
@@ -4218,11 +4248,16 @@
           "href": "https://veris.ai/"
         }
       ],
-      "summary": "The organiser note describes this as simulation-based agent evaluation. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "A simulation platform for testing AI agents against a simulated copy of a company's systems and users.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Veris AI sells a simulation platform that builds a simulated copy of a company's systems, data, APIs and users, so AI can be tested before it reaches production. It offers two uses: benchmarking agents against an organisation's own policies and workflows, and a stateful sandbox where coding agents run integration tests against simulated dependencies.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "artificial-analysis",
@@ -4243,11 +4278,16 @@
           "href": "https://artificialanalysis.ai/evaluations"
         }
       ],
-      "summary": "A public site that compares LLM evaluations. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "A public site that publishes independent evaluations and leaderboards of AI models, including agentic benchmarks.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Artificial Analysis is a public website that publishes independent evaluations and leaderboards of AI models, including agentic benchmarks such as AA-Briefcase and EnterpriseOps-Gym. It compares models for public use and, as far as its pages show, does not offer a way to run tests on your own agent.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "roark",
@@ -4268,11 +4308,16 @@
           "href": "https://roark.ai/"
         }
       ],
-      "summary": "The organiser note groups this with voice-agent evaluation tools. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "A voice-agent company whose Roark Evals product simulates, scores and monitors voice agents.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Roark is a voice-agent company with two products: Roark Agents, for building and running voice agents, and Roark Evals, for testing, monitoring and improving any voice agent. Roark Evals simulates thousands of callers before launch, scores every live call afterwards, and adds human review and a loop from issue to proven fix.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "coval",
@@ -4293,11 +4338,16 @@
           "href": "https://www.coval.ai/"
         }
       ],
-      "summary": "The organiser note groups this with voice-agent evaluation tools. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "A voice AI testing and evaluation platform that simulates calls and observes production calls.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Coval is a voice AI testing platform built around a loop of simulating calls before launch, observing production calls, and human review. Its site lists use cases including vendor bake-offs, checks of agent behaviour, and in-house builds on LiveKit or Pipecat.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "cekura",
@@ -4318,11 +4368,16 @@
           "href": "https://www.cekura.ai/"
         }
       ],
-      "summary": "The organiser note groups this with voice-agent evaluation tools. Listed under platforms in the organiser notes. This summary does not describe features beyond that.",
+      "summary": "A testing and monitoring platform for voice and chat AI agents, with simulation and production monitoring.",
       "mentions": [],
       "note": null,
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Cekura is a testing and monitoring platform for voice and chat AI agents, with pre-production simulations of many synthetic conversations, adversarial red-teaming, and live monitoring for drift. It also runs the same scenarios across voice providers for benchmarking, and it flags failures, generates evals and suggests prompt patches.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "crt-2024-moffatt-air-canada",
@@ -4351,10 +4406,15 @@
         "Moffatt v. Air Canada",
         "2024 BCCRT 149"
       ],
-      "summary": "The tribunal decision that held Air Canada liable after its website chatbot told a customer he could claim a bereavement fare within 90 days of buying his ticket, when the airline’s own policy page said such claims could not be made after travel. Air Canada argued it could not be held liable for what the chatbot said; the tribunal disagreed and ordered it to pay $812.02. Part 1 uses it as a real case of the financial risk of a customer-facing AI system.",
+      "summary": "Tribunal decision holding Air Canada liable for negligent misrepresentation by its website chatbot, in Moffatt v. Air Canada, 2024 BCCRT 149.",
       "note": "A tribunal record. The decision says Air Canada did not provide any information about the nature of its chatbot, so it is not known whether it used an LLM or took actions. The case was also reported by CBC News, the National Post and Ars Technica in February 2024.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "The Civil Resolution Tribunal of British Columbia ruled on 14 February 2024 in Moffatt v. Air Canada, 2024 BCCRT 149. The airline's website chatbot had told a passenger he could apply for a bereavement fare within 90 days of ticket issue, which conflicted with the airline's policy page; the tribunal rejected Air Canada's argument that the chatbot was responsible for its own actions and ordered it to pay $812.02 in damages, interest and fees.\n\nThe decision says Air Canada gave no information about how the chatbot worked, so it does not show whether a language model was involved. The lesson for agents is that a company answers for what its assistant tells customers, including advice that contradicts its own policy page.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "gerken-2024-dpd-chatbot",
@@ -4442,10 +4502,16 @@
       "mentions": [
         "CVE-2025-32711"
       ],
-      "summary": "The public vulnerability record for the Microsoft 365 Copilot flaw that its finders, Aim Security, called EchoLeak. The record describes it as “AI command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.” Part 1 uses it as a real case of an AI assistant becoming an attack surface.",
+      "summary": "NIST NVD record for CVE-2025-32711, a critical AI command injection flaw in Microsoft 365 Copilot, known as EchoLeak.",
       "note": "Microsoft scored it 9.3 (critical) on CVSS; NIST scored it 7.5.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "NIST's National Vulnerability Database record for CVE-2025-32711, published 11 June 2025, describes an AI command injection in Microsoft 365 Copilot that lets an unauthorised attacker disclose information over a network. Microsoft scored it 9.3 (critical) and NIST scored it 7.5 (high) under CVSS 3.1, and the record links to Aim Security's EchoLeak write-up.\n\nThis is an injection attack, where text from outside the user's control can instruct an AI assistant to disclose data it can reach, which is the risk for any agent that reads content it does not trust.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
+      "access_note": "The NVD web page is a script-only app that did not load when this note was written. The details come from the NVD REST API record for the same CVE."
     },
     {
       "id": "jones-2025-echoleak",
@@ -4527,10 +4593,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Follow-up report on the Musk Lego order. It quotes the posts on X: Enderman’s screenshots appeared to show Lego’s support chatbot accepting the order number and submitting a cancellation request, and another user’s screenshots appeared to show the order raised to 400 sets with a new address. It stresses that neither account established that the changes were completed. Part 1 cites it alongside the WIRED report for what was and was not confirmed.",
+      "summary": "Follow-up report on a LEGO order shown in a public screenshot from Elon Musk's Grok shopping demo, and on unverified attempts to change it through LEGO's support chatbot.",
       "note": "Musk’s reply on X, as quoted: “That’s not my address and the order isn’t canceled.”",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Tech Times reported on 14 October 2026 that Elon Musk had posted a screenshot of a LEGO order from his Grok shopping demonstration, which exposed the order details. Other X users then posted screenshots that appeared to show LEGO's support chatbot accepting a cancellation, and others that appeared to show the order raised to 400 sets with a new address; Musk said the order was intact, and neither set of posts showed that the changes went through.\n\nA support agent that appears to accept an order number as proof of identity, and a shopping agent that puts order details in public view, let anyone who sees those details try to act as the customer.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "booth-2025-bunnings-chatbot",
@@ -4673,10 +4744,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Report of an HR leaders’ roundtable in Sydney on 7 July 2026, built around Indeed’s report The Artificial Applicant: How Hiring Changed the Candidate, which the article describes as a nationally representative study of more than 1,000 working-age Australians conducted with YouGov in March 2026. It reports that 41% of candidates use AI to write or refine cover letters, 38% to prepare for interviews, 37% to rewrite their CV and 29% to try to beat applicant tracking systems; that 43% of workers are comfortable with employers using AI in recruitment; and that 79% believe employers should disclose when AI screens or assesses candidates. Part 1 opens with its AI-use figures as Australian evidence that job seekers already use AI for parts of a job search.",
+      "summary": "HR leaders' roundtable report, in Sydney, on how job candidates' use of AI is changing hiring, based on Indeed's research.",
       "note": "Read on 5 November 2026. The figures are the article’s summary of Indeed’s report, not the report itself: the article does not give the survey questions, and it calls the base “candidates” without saying whether that means every respondent or only those who had recently looked for work. The Indeed report was not read; its page on au.indeed.com refused automated requests. The article also cites Roy Morgan data (58% average AI use among Australians aged 14 and over), which Part 1 does not use.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "HRD Australia reported on 9 July 2026 on a roundtable of HR leaders in Sydney, held with Indeed around its research on how AI is changing job seeking. The article cites Indeed's survey of more than 1,000 working-age Australians, in which 41% of candidates use AI to write or refine cover letters and 29% use it to try to beat applicant tracking systems.\n\nThe article's HR leaders describe this as a volume problem: when AI helps applicants apply at scale, the signals employers rely on are the ones AI can optimise most easily.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "greenhouse-2026-candidate-report",
@@ -4734,10 +4810,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Online survey of 2,131 US adults by The Harris Poll with Ruth AI, an AI career strategist, fielded 11–13 June 2026 and weighted to the US general adult population. 81% would be comfortable having an AI agent handle at least one part of a job search; a majority would let AI search for jobs (67%), conduct pre-interview research (67%), update their resume (65%) or apply for jobs outright (55%); 49% and 47% would let it negotiate benefits or salary. Part 1 sets it beside the Greenhouse survey to show that the share willing to let AI apply for them depends on who is asked and how.",
+      "summary": "Press release on a survey of US adults about letting an AI agent handle parts of a job search, with 81% comfortable with at least one part.",
       "note": "Read on 5 November 2026. The study page charts the same figures under “% comfortable letting AI do this step”. Neither page gives the exact question text. Ruth AI sells an AI career agent.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "PR Newswire published Ruth AI's press release of 23 July 2026 on The Trust Gap, a survey of 2,131 US adults by The Harris Poll with Ruth AI, an AI career strategist, fielded 11 to 13 June 2026. It reports that 81% would be comfortable with an AI agent handling at least one part of a job search, that 55% would let it apply for jobs, and that 47% would let it negotiate their salary, while 76% had never heard that AI can give biased career guidance.\n\nComfort with letting an agent take high-stakes steps such as applying for jobs or negotiating pay, alongside low awareness of bias, is a trust gap that agent designers have to close. The figures are stated comfort from a survey run by a vendor that sells an AI career agent, not observed behaviour.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "seek-2026-about",
@@ -4883,10 +4964,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "The CEO’s address to Commonwealth Bank’s 2026 annual general meeting. Matt Comyn says “We believe AI could be the most significant technology shift we have seen”, and that CBA was “ranked the #1 bank in Asia Pacific and #4 globally for AI maturity in the 2026 Evident AI Index.” Part 1 uses the quote as an example of how Australia’s largest companies talk about AI.",
+      "summary": "The CEO's address to Commonwealth Bank's 2026 annual general meeting, covering the bank's AI bots, its AI assistant, and its view of AI as a major technology shift.",
       "note": "Read on 9 November 2026. The address is about AI in general, not agents specifically.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Matt Comyn, CEO of Commonwealth Bank, gave his address to the bank's 2026 annual general meeting, published on 14 October 2026. He says the bank's AI bots have held more than 350,000 conversations with scammers, by call or message, since August 2025, and that a phased rollout of CommBank Companion, an AI conversational assistant that answers questions about a customer's finances, has begun.\n\nThe address is about AI in general rather than agents specifically, but it shows a bank putting conversational AI in front of customers' own financial information, where an error in the assistant's answers matters most to the customer.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "crozier-2026-westpac-aws-agents",
@@ -4908,10 +4994,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Report on Westpac putting AI agents built with AWS into its lending processes. Andrew McMullan, Westpac’s Chief Data, Digital and AI Officer, says “Agentic operations are about reducing the distance between intent and outcome”, and the bank says it has cut the time to get an agent into production “from an initial six months, to ‘about four-to-six weeks’”. Part 1 uses it as an Australian bank adopting agents at speed.",
+      "summary": "Report on Westpac putting AI agents built on Amazon Bedrock AgentCore into its home lending and consumer finance processes.",
       "note": "Read on 9 November 2026. The figures are Westpac’s own. The Australian Financial Review covered the same rollout as “Westpac deploys swarm of AI agents to assess loan applications” (5 August 2026), but that article is paywalled, so the slide cites iTnews.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "iTnews reported on 4 August 2026 that Westpac is using a series of AI agents built on Amazon Bedrock AgentCore to process payslips for home loan and credit card applications. Chief data, digital and AI officer Andrew McMullan said the bank had cut the time to get an agent into production from six months to about four to six weeks, and that bankers review the agents' output before continuing an application.\n\nAgents that read customers' payslips and transactions and feed lending decisions show how quickly agents reach decisions about people's money, and the banker review step is the control that has to hold when deployment takes weeks.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "mccready-2026-mood-of-the-boardroom",
@@ -4933,10 +5024,16 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "The NZ Herald’s Mood of the Boardroom survey of New Zealand chief executives. It says AI agents “are moving quickly into business. Just over half (55%) of respondents say they are already using them, and a further 38% are considering doing so.” Part 1 uses it as the New Zealand figure for agent adoption.",
+      "summary": "NZ Herald report on the Mood of the Boardroom survey, in which AI ranks as the second-biggest concern for New Zealand chief executives and 55% already use AI agents.",
       "note": "Read on 9 November 2026. The URL is marked premium, so the article may be paywalled. It does not give the sample size.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "The NZ Herald published the Mood of the Boardroom survey of New Zealand chief executives on 22 October 2026, which ranks AI as their second-biggest concern. The article says 55% of respondents already use AI agents, which it describes as software that carries out entire workflows, and a further 38% are considering it.\n\nAdoption is running ahead of organisational change: only 40% of respondents have redesigned roles around AI, which is less than half the share already giving staff AI tools. That gap is the risk of deploying agents faster than the people and processes that oversee them.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5",
+      "access_note": "The NZ Herald marks this article as premium. The note uses the open part of the text, which was readable when it was checked."
     },
     {
       "id": "cannon-brookes-2026-team-26",
@@ -4958,10 +5055,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Atlassian’s CEO and co-founder on the company’s AI products at its Team ’26 conference. He writes “In just the last six months, we’ve seen a 7x increase in agentic automations across our customers”, and “Together, we’re facing the most significant reimagining of work in our lifetime”. Part 1 uses the 7x figure as an Australian-founded company’s view of agent growth.",
+      "summary": "Atlassian CEO's blog post on its Team '26 conference and the AI-native organisation, citing a 7x increase in agentic automations.",
       "note": "Read on 9 November 2026. The figures are Atlassian’s own. Atlassian was founded in Australia but is listed on Nasdaq, not the ASX.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Mike Cannon-Brookes, Atlassian's CEO and co-founder, posted on the company's blog on 6 May 2026 about its Team '26 conference and what he calls the AI-native organisation, where teams co-create with agents. He says Atlassian has seen a 7x increase in agentic automations across its customers in the last six months, and that customers such as Mercedes-Benz and Docusign use its Rovo agents in daily work.\n\nThe figures are the company's own, and the post acknowledges that agents acting across tools and teams need context and security to act safely, which is the risk that a fast rise in agent automations makes more pressing.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "kandaswamy-2026-hype-cycle-agentic-ai",
@@ -4983,10 +5085,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Gartner’s article on its 2026 Hype Cycle for Agentic AI. It says “Agentic AI sits at the Peak of Inflated Expectations”, and that in the 2026 Gartner CIO and Technology Executive Survey “only 17% of organizations have deployed AI agents to date, yet more than 60% expect to do so within the next two years”. Part 1 uses it to name the hype directly.",
+      "summary": "Gartner article on its 2026 Hype Cycle for Agentic AI, which places agentic AI at the Peak of Inflated Expectations.",
       "note": "The quotes come from a research report compiled on 9 November 2026; Gartner’s site refused automated requests when this entry was written. The article is free; the full Hype Cycle report needs a Gartner login.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Gartner's article by Rajesh Kandaswamy, dated 15 April 2026, reports that agentic AI sits at the Peak of Inflated Expectations on the 2026 Hype Cycle for Agentic AI. It cites Gartner's 2026 CIO and Technology Executive Survey, in which only 17% of organisations have deployed AI agents to date, while more than 60% expect to do so within the next two years.\n\nThe gap between those two numbers is a setting where agents are adopted before governance and cost controls mature; the article itself says most deployments remain narrowly scoped and that governance, security and cost profiles are still maturing.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "thomas-2026-big-tech-ai-buildout",
@@ -5008,10 +5115,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Report on the third-quarter earnings of Amazon, Microsoft, Alphabet and Meta, which “told investors they’re planning to spend at least $720 billion on CapEx this year alone. Most of that will go toward AI infrastructure.” Part 1 uses the figure for the scale of investment in AI.",
+      "summary": "Verge report on the scale of Big Tech's AI capital spending, at least $720 billion this year according to the third-quarter earnings of four large companies.",
       "note": "Read on 9 November 2026. The figure is the four companies’ total capital expenditure, in US dollars. It is not spending on AI agents.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "The Verge reported on 5 November 2026 on the third-quarter earnings of Amazon, Microsoft, Alphabet and Meta, which told investors they plan to spend at least $720 billion on capital expenditure this year, most of it on AI infrastructure. The article adds that at least $1 trillion in further spending commitments has been arranged for the coming years.\n\nThe article notes that Meta's chief executive said its agentic AI program will only become profitable if compute costs come down, so the cost of running agents is a risk to their business case.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "tarre-2026-genesys-anz-agentic-ai",
@@ -5033,10 +5145,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Report on a Genesys customer experience study. “Among customer experience leaders in Australia and New Zealand, 39% said deploying agentic AI is critical, compared with 22% globally and 21% across Asia Pacific. The study also found that 48% of organisations in the region already use agentic AI virtual agents for customer interactions.” Part 1 uses the 48% as an example of customer-facing agents in the region.",
-      "note": "Read on 10 November 2026. Genesys is a vendor of customer experience software, and the article does not give the study’s sample size.",
+      "summary": "IT Brief report on a Genesys study finding that 48% of organisations in Australia and New Zealand already use agentic AI virtual agents for customer interactions.",
+      "note": "Read on 10 November 2026. Genesys is a vendor of customer experience software. The article gives the study's sample as 5,811 consumers and 1,560 CX and business leaders in more than 20 countries.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "IT Brief New Zealand reported on 16 July 2026 on a Genesys study of customer experience leaders and consumers, which found that 48% of organisations in Australia and New Zealand already use agentic AI virtual agents for customer interactions. It also found that 39% of organisations do not automatically pass information between virtual and human agents, and that consumers report repeated handovers and disconnected service.\n\nWhen a customer-facing agent cannot hand its context to a person, customers repeat themselves and the agent becomes the cause of the failure rather than the fix. The study is Genesys's own, and Genesys sells customer experience software.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "gupta-2026-australian-startups-funding",
@@ -5058,10 +5175,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "A weekly funding round-up. It reports that “Sydney-born startup Future Secure AI raised US$80 million (A$115.3 million) via convertible notes, in a round valuing the business at $1.7 billion and making it Australia's newest tech unicorn, according to the Australian Financial Review”, and that the company builds AI “co-workers” for large organisations, “assembling teams of AI agents, each given a name and face”. Part 1 uses it as an Australian business whose product is AI agents.",
+      "summary": "Dynamic Business weekly funding round-up, including Future Secure AI's raise, a company that builds AI co-workers made of AI agents.",
       "note": "Read on 10 November 2026. Second-hand: the figures come from an Australian Financial Review story that was not opened. The article says the company “is reportedly targeting annual recurring revenue approaching $100 million by the end of 2026”.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Dynamic Business reported on 8 November 2026 that Sydney-born Future Secure AI had raised US$80 million (A$115.3 million) through convertible notes, in a round valuing the company at $1.7 billion, according to the Australian Financial Review. The company builds AI \"co-workers\" that assemble teams of AI agents, each with a name and face, for complex work in investment banking, consulting, healthcare and law.\n\nThe product puts agents on complex professional work, and the article says only that the agents are overseen by a human supervisor, without saying how that supervision works or how it is tested.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "altman-2025-reflections",
@@ -5083,10 +5205,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "OpenAI’s CEO looks back on the company’s history and ahead. He writes: “We believe that, in 2025, we may see the first AI agents “join the workforce” and materially change the output of companies.” Part 1 quotes it as the prediction that 2026 has caught up with.",
+      "summary": "Sam Altman's blog post \"Reflections\", written in January 2025, predicting that AI agents may join the workforce in 2025.",
       "note": "Read on 10 November 2026. The post itself is undated; The Guardian dates it Monday 6 January 2025.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Sam Altman's blog post \"Reflections\", written around January 2025 because the page is undated, looks back on OpenAI's progress and ahead to models that can do complex reasoning. It predicts that 2025 may bring the first AI agents that join the workforce and change company output materially.\n\nIt is a forecast from the company that builds the models, not a measurement, and it shows how expectations of agents doing real work can run ahead of evidence on how reliably they do it.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     },
     {
       "id": "gartner-2025-task-specific-agents",
@@ -5108,10 +5235,15 @@
         "industry"
       ],
       "mentions": [],
-      "summary": "Gartner’s prediction that “Forty percent of enterprise applications will be integrated with task-specific AI agents by the end of 2026, up from less than 5% today”. Its best-case projection is that “agentic AI could drive approximately 30% of enterprise application software revenue by 2035, surpassing $450 billion, up from 2% in 2025.” Part 1 uses the 40% as a global example of agents built into products.",
+      "summary": "Gartner's press release predicting that 40% of enterprise applications will feature task-specific AI agents by the end of 2026.",
       "note": "A prediction, not a measurement. Gartner’s site refused automated requests on 10 November 2026; the title and quotes were checked against the release text returned by a web search that day, and against the research report compiled on 9 November 2026.",
       "featured_rank": null,
-      "abstract": null
+      "abstract": null,
+      "summary_md": "Gartner's press release of 26 August 2025, updated 5 September 2025, predicts that 40% of enterprise applications will include task-specific AI agents by the end of 2026, up from less than 5% today. Its best-case projection is that agentic AI could drive about 30% of enterprise application software revenue by 2035, more than $450 billion, up from 2% in 2025.\n\nIt is a forecast, not a measurement, and the release itself warns about \"agentwashing\", where AI assistants are labelled as agents; an agent label alone does not show that a product acts independently.",
+      "summary_status": "draft",
+      "summary_generated_at": "29 Nov 2026, 11:20 pm AEDT",
+      "summary_skill_version": 3,
+      "summary_agent": "Cursor running Claude Haiku 5.5"
     }
   ]
 }
