@@ -1390,21 +1390,18 @@ action:  block; agent rewrites</pre>
     <span class="wu-num" aria-hidden="true">1</span>
     <div class="wu-body">
       <p class="wu-point">AI Agents are complex and complicated systems that carry risks.</p>
-      <p class="wu-sub">Non-deterministic LLM calls inside deterministic code and tools — real risks that cannot be ruled out.</p>
     </div>
   </li>
   <li class="wu-item">
     <span class="wu-num" aria-hidden="true">2</span>
     <div class="wu-body">
       <p class="wu-point">LLM-as-a-judge is a good way to evaluate LLM outputs.</p>
-      <p class="wu-sub">Generative outputs have no single label to match — a judge reads the output in context, as with the job ad.</p>
     </div>
   </li>
   <li class="wu-item">
     <span class="wu-num" aria-hidden="true">3</span>
     <div class="wu-body">
       <p class="wu-point">Use LLM-as-a-judge at multiple levels to evaluate AI Agents.</p>
-      <p class="wu-sub">Pair deterministic checks with judges across messages, steps, turns, and traces — online and offline.</p>
     </div>
   </li>
 </ol>
