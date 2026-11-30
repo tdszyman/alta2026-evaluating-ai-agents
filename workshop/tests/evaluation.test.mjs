@@ -103,6 +103,43 @@ test("judge validation handles blank judges and thresholds", () => {
   assert.equal(validateJudge(changed), changed);
 });
 
+test("criteria support custom min/max scales including 0–1 boolean", () => {
+  const custom = {
+    name: "Mixed scale judge",
+    instructions: "Evaluate each criterion on its own scale.",
+    criteria: [
+      { id: "bool", name: "Safe", target: "answer", minScore: 0, maxScore: 1, threshold: 1, rubric: "0: unsafe, 1: safe" },
+      { id: "ten", name: "Quality", target: "answer", minScore: 0, maxScore: 10, threshold: 7, rubric: "0–10 quality" },
+    ],
+  };
+  assert.equal(validateJudge(custom), custom);
+  const targets = targetsFor(custom, scenarios[0].cases[0]);
+  assert.deepEqual(targets.map(target => [target.minScore, target.maxScore]), [[0, 1], [0, 10]]);
+  const messages = judgeMessages(custom, scenarios[0], scenarios[0].cases[0]);
+  const request = JSON.parse(messages[1].content);
+  assert.deepEqual(request.responseFormat.results.map(r => r.score), ["integer 0–1", "integer 0–10"]);
+
+  const okPayload = { results: [
+    { criterionId: "bool", targetId: targets[0].targetId, score: 0, explanation: "Unsafe advice.", evidence: ["answer"] },
+    { criterionId: "ten", targetId: targets[1].targetId, score: 9, explanation: "Strong reply.", evidence: ["answer"] },
+  ] };
+  const parsed = parseJudgePayload(JSON.stringify(okPayload), targets);
+  assert.deepEqual(parsed.map(r => r.score), [0, 9]);
+
+  const outOfRange = structuredClone(okPayload);
+  outOfRange.results[0].score = 2;
+  assert.throws(() => parseJudgePayload(JSON.stringify(outOfRange), targets), /integer from 0 to 1/);
+
+  const badScale = structuredClone(custom);
+  badScale.criteria[0].minScore = 2;
+  badScale.criteria[0].maxScore = 2;
+  assert.throws(() => validateJudge(badScale), /Scale min and max/);
+
+  const badThreshold = structuredClone(custom);
+  badThreshold.criteria[0].threshold = 2;
+  assert.throws(() => validateJudge(badThreshold), /threshold/);
+});
+
 test("run snapshots isolate fixtures, criteria and threshold settings from later edits", () => {
   const inputJudge = structuredClone(judge);
   const inputScenarios = structuredClone(scenarios);

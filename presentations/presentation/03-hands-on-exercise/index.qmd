@@ -410,7 +410,7 @@ format:
 
 ---
 
-## Hands-on mission board: three rounds to review {.h3-slide}
+## Hands-on mission board: three rounds to review {.h3-slide .h3-mission}
 
 ```{=html}
 <p class="h3-lead">Keep this checklist up while you work — we’ll pause together for 2 minutes between rounds.</p>
@@ -448,6 +448,14 @@ format:
     </ul>
     <div class="h3-meta"><b>Bonus:</b> try <b>Repeats = 3</b> (under <i>More run settings</i>) or swap models.</div>
   </div>
+</div>
+
+<div class="h3-keys" aria-label="Shared session API keys">
+  <div class="h3-keys-head">
+    <span>Session API keys (OpenRouter)</span>
+    <span class="h3-keys-hint">Pick any key for Step 4 · keys stay in your browser only</span>
+  </div>
+  <p class="h3-keys-link">Get a shared key from the session doc: <a href="https://docs.google.com/document/d/1GjXXQWOI-fcg981BKF_3o0KQ29_y-ZyGhgAQTmlnfh4/edit?usp=sharing">Open session API keys (Google Doc) →</a></p>
 </div>
 
 <div class="h3-note">

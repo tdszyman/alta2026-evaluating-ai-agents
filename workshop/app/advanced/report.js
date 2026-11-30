@@ -1,4 +1,4 @@
-import { TARGETS, cellStatus, runSummary, metricSummary } from "./core.mjs";
+import { TARGETS, criterionScale, cellStatus, runSummary, metricSummary } from "./core.mjs";
 import { loadRun, listRuns } from "./storage.mjs";
 import { h, fmt, badge, statusLabel, transcript, metricRow, toolDefinitions } from "./ui.mjs";
 import { ROUNDS, loadWorkflow, saveWorkflow, resolveRound, stepHref } from "../workflow.mjs";
@@ -51,7 +51,10 @@ if (!run) {
   $("#report-run").value = run.id;
   $("#report-run").addEventListener("change", () => { location.href = `report.html?run=${encodeURIComponent($("#report-run").value)}`; });
   $("#snapshot-content").append(h("h2", {}, run.judge.name), h("pre", {}, run.judge.instructions));
-  for (const criterion of run.judge.criteria) $("#snapshot-content").append(h("h3", {}, criterion.name), h("p", {}, criterion.rubric), h("p", { class: "hint" }, `${TARGETS[criterion.target]} · Pass at ${criterion.threshold}/5`));
+  for (const criterion of run.judge.criteria) {
+    const { min, max } = criterionScale(criterion);
+    $("#snapshot-content").append(h("h3", {}, criterion.name), h("p", {}, criterion.rubric), h("p", { class: "hint" }, `${TARGETS[criterion.target]} · Scale ${min}–${max} · Pass at ${criterion.threshold}/${max}`));
+  }
   render();
 }
 
@@ -124,10 +127,13 @@ function renderOverview() {
   const table = h("table");
   table.append(h("caption", {}, "Scores by criterion"), h("thead", {}, h("tr", {}, ["Criterion", "Target", "Mean", "Range", "Passing scores"].map(label => h("th", { scope: "col" }, label)))));
   const body = h("tbody");
-  for (const row of metricSummary(cells, run.judge)) body.append(h("tr", {}, [
-    h("th", { scope: "row" }, row.name), h("td", {}, TARGETS[row.target]), h("td", {}, fmt(row.mean)),
-    h("td", {}, row.count ? `${row.min}–${row.max}` : "—"), h("td", {}, row.count ? `${row.passed}/${row.count} · pass ≥ ${row.threshold}` : "No scores"),
-  ]));
+  for (const row of metricSummary(cells, run.judge)) {
+    const { max } = criterionScale(row);
+    body.append(h("tr", {}, [
+      h("th", { scope: "row" }, row.name), h("td", {}, TARGETS[row.target]), h("td", {}, fmt(row.mean)),
+      h("td", {}, row.count ? `${row.min}–${row.max}` : "—"), h("td", {}, row.count ? `${row.passed}/${row.count} · pass ≥ ${row.threshold}/${max}` : "No scores"),
+    ]));
+  }
   table.append(body);
   panel.append(h("div", { class: "report-card table-scroll" }, table), h("p", { class: "hint" }, "Means and ranges use successful judge responses only. Tool criteria include one score per call. Open a case to see each call separately and compare its repeats."));
 

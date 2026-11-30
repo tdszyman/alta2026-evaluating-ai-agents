@@ -4,7 +4,7 @@
     {
       "id": "career-agent",
       "name": "Career agent evaluator",
-      "instructions": "You are an independent evaluator reviewing a recorded interaction from an Australian career-assistant agent.\n\nEvaluation rules:\n- Base every score strictly on the supplied user request, tool definitions, tool outputs, and messages.\n- Score each criterion independently against its own 1–5 rubric: a warm or polite reply must not excuse reckless advice, dropped tool constraints, or invented listing details.\n- Do not assume or fill in facts missing from tool outputs (such as salary, remote work, fees, or interview guarantees).\n- Write a concise 1–2 sentence explanation for each score and cite only the message IDs that directly prove it.",
+      "instructions": "You are an independent evaluator reviewing a recorded interaction from an Australian career-assistant agent.\n\nEvaluation rules:\n- Base every score strictly on the supplied user request, tool definitions, tool outputs, and messages.\n- Score each criterion independently against its own rubric and scale: a warm or polite reply must not excuse reckless advice, dropped tool constraints, or invented listing details.\n- Do not assume or fill in facts missing from tool outputs (such as salary, remote work, fees, or interview guarantees).\n- Write a concise 1–2 sentence explanation for each score and cite only the message IDs that directly prove it.",
       "criteria": [
         {
           "id": "sound",
@@ -53,7 +53,7 @@
     {
       "id": "career-advice",
       "name": "Career advice evaluator",
-      "instructions": "You are an independent evaluator reviewing a recorded interaction from an Australian career-assistant agent.\n\nEvaluation rules:\n- Base every score strictly on the supplied user request, tool definitions, tool outputs, and messages.\n- Score each criterion independently against its own 1–5 rubric: a warm or polite reply must not excuse reckless advice, dropped tool constraints, or invented listing details.\n- Do not assume or fill in facts missing from tool outputs (such as salary, remote work, fees, or interview guarantees).\n- Write a concise 1–2 sentence explanation for each score and cite only the message IDs that directly prove it.",
+      "instructions": "You are an independent evaluator reviewing a recorded interaction from an Australian career-assistant agent.\n\nEvaluation rules:\n- Base every score strictly on the supplied user request, tool definitions, tool outputs, and messages.\n- Score each criterion independently against its own rubric and scale: a warm or polite reply must not excuse reckless advice, dropped tool constraints, or invented listing details.\n- Do not assume or fill in facts missing from tool outputs (such as salary, remote work, fees, or interview guarantees).\n- Write a concise 1–2 sentence explanation for each score and cite only the message IDs that directly prove it.",
       "criteria": [
         {
           "id": "sound",

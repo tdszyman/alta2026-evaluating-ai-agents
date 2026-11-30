@@ -64,6 +64,8 @@ caption { text-align: left; padding: 1rem; font-size: 1rem; font-weight: 600; }
 .metric-name { flex: 1 1 8rem; font-size: .85rem; overflow-wrap: anywhere; }
 .score-meter { display: flex; gap: 2px; width: 4.2rem; height: .65rem; }
 .score-meter i { flex: 1; background: var(--surface); border: 1px solid var(--line); }
+.score-meter .score-meter-track { position: relative; overflow: hidden; }
+.score-meter .score-meter-fill { display: block; height: 100%; border: 0; }
 .score-meter .filled.passed { background: var(--good); border-color: var(--good); }
 .score-meter .filled.failed { background: var(--bad); border-color: var(--bad); }
 .metric-score { font-size: .8rem; font-variant-numeric: tabular-nums; }

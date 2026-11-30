@@ -493,7 +493,7 @@ fieldset { min-width: 0; }
 .criteria-heading h3 { margin: 0; }
 .criterion-editor { margin: 1rem 0 0; padding: .8rem; border: 1px solid var(--line); background: var(--bg); }
 .criterion-editor legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
-.criterion-fields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 5rem; gap: .6rem; }
+.criterion-fields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 4.2rem 4.2rem 4.6rem; gap: .6rem; }
 .criterion-fields input, .criterion-fields select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 2px; padding: .5rem; background: var(--bg); }
 .criterion-editor textarea { min-height: 6rem; margin: 0 0 .5rem; padding: .6rem; }
 .criterion-editor > label { display: block; margin-top: .7rem; }
@@ -537,8 +537,9 @@ pre { font-family: var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; 
 @media (min-width: 901px) { .controls { position: sticky; top: 1rem; } }
 @media (max-width: 700px) {
   #scenario-selection { grid-template-columns: 1fr; }
-  .criterion-fields { grid-template-columns: minmax(0, 1fr) 5rem; }
-  .criterion-fields label:first-child { grid-column: 1 / -1; }
+  .criterion-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .criterion-fields label:nth-child(1),
+  .criterion-fields label:nth-child(2) { grid-column: 1 / -1; }
   .template-row select { width: 100%; }
   .section-head { flex-wrap: wrap; }
 }

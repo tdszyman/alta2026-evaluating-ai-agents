@@ -1,4 +1,4 @@
-import { TARGETS } from "./core.mjs";
+import { TARGETS, criterionScale } from "./core.mjs";
 
 export function h(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -66,21 +66,29 @@ export function transcript(item, prefix) {
 
 export function metricRow(criterion, target, result, prefix) {
   const details = h("details", { class: "metric-row" });
+  const { min, max } = criterionScale(target || criterion);
   const state = result ? result.score >= criterion.threshold ? "passed" : "failed" : "not_applicable";
   const label = target?.label || criterion.name;
   const summary = h("summary");
   summary.append(h("span", { class: "metric-name" }, label), badge(state));
   if (result) {
     const meter = h("span", { class: "score-meter", "aria-hidden": "true" });
-    for (let index = 1; index <= 5; index++) meter.append(h("i", { class: index <= result.score ? `filled ${state}` : "" }));
-    summary.append(meter, h("strong", { class: "metric-score" }, `${result.score}/5`));
+    const segments = min === 0 ? max : max - min + 1;
+    if (segments <= 10) {
+      const start = min === 0 ? 1 : min;
+      for (let index = start; index <= max; index++) meter.append(h("i", { class: index <= result.score ? `filled ${state}` : "" }));
+    } else {
+      const ratio = Math.max(0, Math.min(1, (result.score - min) / (max - min)));
+      meter.append(h("i", { class: "score-meter-track" }, h("span", { class: `score-meter-fill filled ${state}`, style: `width: ${Math.round(ratio * 100)}%` })));
+    }
+    summary.append(meter, h("strong", { class: "metric-score" }, `${result.score}/${max}`));
   }
   details.append(summary);
   const content = h("div", { class: "metric-content" });
-  content.append(h("p", { class: "metric-verdict" }, result ? `${result.score}/5 · ${statusLabel(state)}` : "Not applicable to this trace"));
+  content.append(h("p", { class: "metric-verdict" }, result ? `${result.score}/${max} · ${statusLabel(state)}` : "Not applicable to this trace"));
   if (result) content.append(h("h4", {}, "Why this score?"), h("p", {}, result.explanation));
   content.append(h("h4", {}, "What this measures"), h("p", {}, criterion.rubric),
-    h("p", { class: "hint" }, `${TARGETS[criterion.target]} · Pass at ${criterion.threshold}/5 or higher`));
+    h("p", { class: "hint" }, `${TARGETS[criterion.target]} · Scale ${min}–${max} · Pass at ${criterion.threshold}/${max} or higher`));
   if (result) {
     content.append(h("h4", {}, "Evidence"));
     const links = h("div", { class: "evidence-links" });

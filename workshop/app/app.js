@@ -1,4 +1,4 @@
-import { TARGETS, createRun, targetsFor, callJudge, evaluateRun, cleanKey, normaliseBaseUrl, cellStatus, runSummary } from "./advanced/core.mjs";
+import { TARGETS, criterionScale, createRun, targetsFor, callJudge, evaluateRun, cleanKey, normaliseBaseUrl, cellStatus, runSummary } from "./advanced/core.mjs";
 import { DRAFT_KEY, readJSON, writeJSON, loadSettings, saveSettings, restoreJudge, saveRun, loadRun, listRuns } from "./advanced/storage.mjs";
 import { CONNECTION_KEY, readConnection, writeConnection, DEFAULT_BASE } from "./connection.mjs";
 import { h, newId, badge, showError, transcript, toolDefinitions } from "./advanced/ui.mjs";
@@ -57,13 +57,17 @@ function renderNavigation() {
   }
 }
 
+const parseIntegerInput = value => value.trim() === "" ? NaN : Number(value);
+
 function readPage() {
   if (step === "rubric") {
     judge.name = $("#judge-name").value.trim();
     judge.criteria = [...$("#criteria").children].map(card => ({
       id: card.dataset.id,
       ...Object.fromEntries(["name", "target", "rubric"].map(field => [field, card.querySelector(`[data-field="${field}"]`).value])),
-      threshold: Number(card.querySelector('[data-field="threshold"]').value),
+      minScore: parseIntegerInput(card.querySelector('[data-field="minScore"]').value),
+      maxScore: parseIntegerInput(card.querySelector('[data-field="maxScore"]').value),
+      threshold: parseIntegerInput(card.querySelector('[data-field="threshold"]').value),
     }));
   }
   if (step === "judge") judge.instructions = $("#judge-prompt").value;
@@ -149,6 +153,24 @@ function setupRubric() {
   $("#tool-criteria-offer").hidden = round.id !== "jobs-training";
   renderCriteria();
   $("#judge-builder").disabled = false;
+  const syncScaleUi = (card, clampThreshold = false) => {
+    const minVal = parseIntegerInput(card.querySelector('[data-field="minScore"]').value);
+    const maxVal = parseIntegerInput(card.querySelector('[data-field="maxScore"]').value);
+    const label = card.querySelector(".rubric-scale-label");
+    const thresholdInput = card.querySelector('[data-field="threshold"]');
+    if (Number.isInteger(minVal) && Number.isInteger(maxVal) && minVal >= 0 && maxVal > minVal) {
+      if (label) label.textContent = `Rubric (${minVal}–${maxVal} anchors)`;
+      thresholdInput.min = String(minVal);
+      thresholdInput.max = String(maxVal);
+      if (clampThreshold) {
+        const current = parseIntegerInput(thresholdInput.value);
+        if (!Number.isInteger(current) || current < minVal) thresholdInput.value = String(minVal);
+        else if (current > maxVal) thresholdInput.value = String(maxVal);
+      }
+    } else if (label) {
+      label.textContent = "Rubric (scale anchors)";
+    }
+  };
   $("#judge-builder").addEventListener("input", event => {
     const card = event.target.closest(".criterion-editor");
     if (card && (event.target.dataset.field === "name" || event.target.dataset.field === "rubric")) {
@@ -158,7 +180,17 @@ function setupRubric() {
       card.querySelector("legend").textContent = empty ? `${name} · your turn` : name;
       card.querySelector(".criterion-remove").setAttribute("aria-label", `Remove ${name}`);
     }
+    if (card && (event.target.dataset.field === "minScore" || event.target.dataset.field === "maxScore")) {
+      syncScaleUi(card, false);
+    }
     persistSafely();
+  });
+  $("#judge-builder").addEventListener("change", event => {
+    const card = event.target.closest(".criterion-editor");
+    if (card && (event.target.dataset.field === "minScore" || event.target.dataset.field === "maxScore")) {
+      syncScaleUi(card, true);
+      persistSafely();
+    }
   });
   $("#load-template").addEventListener("click", () => {
     readPage();
@@ -168,7 +200,7 @@ function setupRubric() {
     $("#add-criterion").focus();
   });
   $("#add-criterion").addEventListener("click", () => {
-    readPage(); judge.criteria.push({ id: newId(), name: "", rubric: "", target: "answer", threshold: 4 });
+    readPage(); judge.criteria.push({ id: newId(), name: "", rubric: "", target: "answer", minScore: 1, maxScore: 5, threshold: 4 });
     renderCriteria(); persistSafely();
     $("#criteria").lastElementChild.querySelector("input").focus();
   });
@@ -192,22 +224,29 @@ function exampleForCriterion(id) {
 function renderCriteria() {
   $("#criteria").replaceChildren(...judge.criteria.map(criterion => {
     const example = exampleForCriterion(criterion.id);
+    const { min, max } = criterionScale(criterion);
     const empty = !criterion.rubric?.trim();
     const labelName = criterion.name || "New criterion";
     const card = h("fieldset", { class: `criterion-editor${empty ? " criterion-needs-rubric" : ""}`, "data-id": criterion.id });
     card.append(h("legend", {}, empty ? `${labelName} · your turn` : labelName));
     const fields = h("div", { class: "criterion-fields" });
-    for (const [field, label] of [["name", "Criterion name"], ["target", "Evaluate"], ["threshold", "Pass at"]]) {
+    for (const [field, label, value, attrs] of [
+      ["name", "Criterion name", criterion.name, { type: "text" }],
+      ["target", "Evaluate", criterion.target, null],
+      ["minScore", "Min", min, { type: "number", min: 0, step: 1 }],
+      ["maxScore", "Max", max, { type: "number", min: 1, step: 1 }],
+      ["threshold", "Pass at", criterion.threshold, { type: "number", min, max, step: 1 }],
+    ]) {
       const input = field === "target"
-        ? h("select", { "data-field": field }, Object.entries(TARGETS).map(([value, text]) => h("option", { value }, text)))
-        : h("input", { type: field === "threshold" ? "number" : "text", "data-field": field, ...(field === "threshold" ? { min: 1, max: 5, step: 1 } : {}) });
-      input.value = criterion[field];
+        ? h("select", { "data-field": field }, Object.entries(TARGETS).map(([opt, text]) => h("option", { value: opt }, text)))
+        : h("input", { ...attrs, "data-field": field });
+      input.value = value;
       fields.append(h("label", {}, [h("span", { class: "field-label" }, label), input]));
     }
     const rubric = h("textarea", {
       "data-field": "rubric",
       rows: 4,
-      placeholder: example?.placeholder || "Describe what this criterion checks and anchor the 1–5 scale (e.g. 1: fails …, 3: partial …, 5: strong …).",
+      placeholder: example?.placeholder || "Describe what this criterion checks and anchor each score level (e.g. 1: fails …, 3: partial …, 5: strong …, or 0: fail, 1: pass).",
     });
     rubric.value = criterion.rubric;
     const actions = h("div", { class: "criterion-actions" });
@@ -228,7 +267,7 @@ function renderCriteria() {
       renderCriteria(); persistSafely(); $("#add-criterion").focus();
     });
     actions.append(remove);
-    card.append(fields, h("label", {}, [h("span", { class: "field-label" }, "Rubric (1–5 anchors)"), rubric]), actions);
+    card.append(fields, h("label", {}, [h("span", { class: "field-label rubric-scale-label" }, `Rubric (${min}–${max} anchors)`), rubric]), actions);
     return card;
   }));
 }
@@ -237,7 +276,10 @@ function setupInstructions() {
   $("#judge-prompt").value = judge.instructions;
   $("#judge-prompt").disabled = false;
   $("#judge-prompt").addEventListener("input", persistSafely);
-  for (const criterion of judge.criteria) $("#rubric-reference").append(h("h3", {}, criterion.name), h("p", {}, criterion.rubric), h("p", { class: "hint" }, `${TARGETS[criterion.target]} · Pass at ${criterion.threshold}/5`));
+  for (const criterion of judge.criteria) {
+    const { min, max } = criterionScale(criterion);
+    $("#rubric-reference").append(h("h3", {}, criterion.name), h("p", {}, criterion.rubric), h("p", { class: "hint" }, `${TARGETS[criterion.target]} · Scale ${min}–${max} · Pass at ${criterion.threshold}/${max}`));
+  }
   if (!judge.criteria.length) $("#rubric-reference").append(h("p", {}, "Your rubric is empty. Return to the rubric page to add criteria."));
 }
 
