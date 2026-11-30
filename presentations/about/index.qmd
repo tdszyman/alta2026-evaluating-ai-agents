@@ -131,7 +131,7 @@ The four presenters, in presenting order, as introduced in the [Intro slides](..
   </div>
   <h3>Yelaman Abdullin</h3>
   <p class="person-role">Senior AI Engineer, StarRez · Macquarie University</p>
-  <p class="bio">Yelaman is a Senior AI Engineer at StarRez and a recent PhD graduate from Macquarie University, with interests in NLP, machine learning, and AI. Before his PhD, he spent a decade in industry working across engineering and technical leadership roles. At StarRez, he works on integrating AI features into the product, focusing on agent harnesses, evaluations, and AI engineering.</p>
+  <p class="bio">At StarRez, Yelaman integrates AI features into the product, with a focus on agent harnesses, evaluations, and AI engineering. He recently completed his PhD at Macquarie University (NLP, machine learning, and AI), following a decade in software engineering.</p>
 </article>
 
 <article class="person">
